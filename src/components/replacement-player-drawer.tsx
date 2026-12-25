@@ -12,6 +12,8 @@ import {
 } from "./ui/drawer";
 import { PlusSignIcon, Tick01Icon } from "hugeicons-react";
 import { PlayerOfTeamDTO } from "@/types/player";
+import { OccupiedPlayerDTO } from "@/types/match";
+import OccupiedHint from "./occupied-hint";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +25,8 @@ interface ReplacementPlayerDrawerProps {
   }[];
   onSelectPlayers: (players: PlayerOfTeamDTO[]) => void;
   selectedPlayers: PlayerOfTeamDTO[];
+  /** Players in overlapping matches, limited to this match */
+  occupiedPlayers: OccupiedPlayerDTO[];
   className?: string;
 }
 
@@ -30,6 +34,7 @@ const ReplacementPlayerDrawer: React.FC<ReplacementPlayerDrawerProps> = ({
   teams,
   onSelectPlayers,
   selectedPlayers,
+  occupiedPlayers,
   className,
 }) => {
   const [players, setPlayers] = useState<PlayerOfTeamDTO[]>([]);
@@ -125,7 +130,15 @@ const ReplacementPlayerDrawer: React.FC<ReplacementPlayerDrawerProps> = ({
                         )}
                         strokeWidth={2}
                       />
-                      {player.fullName}
+                      <span className="min-w-0 space-y-0.5">
+                        <span className="block">{player.fullName}</span>
+                        <OccupiedHint
+                          occupied={occupiedPlayers.filter(
+                            (o) => o.playerId === player.id,
+                          )}
+                          highlighted={isPlayerSelected || isAlreadyInLineup}
+                        />
+                      </span>
                     </button>
                   );
                 })}

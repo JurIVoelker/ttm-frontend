@@ -45,4 +45,16 @@ export type SingleMatchDTO = {
   matchAvailabilityVotes: MatchAvailabilityVote[];
 };
 
+/** A player who is in the lineup of `otherMatch`, which overlaps with match `matchId`. */
+export type OccupiedPlayerDTO = {
+  matchId: string;
+  playerId: string;
+  otherMatch: {
+    id: string;
+    teamName: string;
+    enemyName: string;
+    time: string;
+  };
+};
+
 export type MatchDTO = MatchesDTO[number];

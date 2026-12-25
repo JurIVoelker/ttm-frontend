@@ -3,6 +3,7 @@ import {
   MatchAvailabilityVote,
   MatchDTO,
   MatchesDTO,
+  OccupiedPlayerDTO,
 } from "@/types/match";
 import {
   Card,
@@ -31,6 +32,8 @@ import {
 } from "@/lib/permission";
 import useAuthStore from "@/hooks/use-auth-store";
 import { useQueryClient } from "@tanstack/react-query";
+import OccupiedHint from "./occupied-hint";
+import useFetchOccupiedPlayers from "@/hooks/use-fetch/use-fetch-occupied-players";
 import GameAvailabilityDialog from "./game-availability-dialog";
 import { PlayerOfTeamDTO } from "@/types/player";
 import {
@@ -73,6 +76,8 @@ const MatchList = ({
   saveVote: (availability: Availability, matchId: string) => Promise<void>;
 }) => {
   const teamSlug = mainStore((state) => state.teamSlug);
+  // Stays empty for players
+  const { data: occupiedPlayers = [] } = useFetchOccupiedPlayers();
 
   return (
     <div className="space-y-4 pb-6 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-4 md:space-y-0">
@@ -81,6 +86,9 @@ const MatchList = ({
           key={match.id}
           match={match}
           allPlayers={allPlayers}
+          occupiedPlayers={occupiedPlayers.filter(
+            (o) => o.matchId === match.id,
+          )}
           saveVote={(availability) => saveVote(availability, match.id)}
         />
       ))}
@@ -101,10 +109,12 @@ const MatchList = ({
 const MatchListItem = ({
   match,
   allPlayers,
+  occupiedPlayers,
   saveVote,
 }: {
   match: MatchDTO;
   allPlayers: PlayerOfTeamDTO[];
+  occupiedPlayers: OccupiedPlayerDTO[];
   saveVote: (availability: Availability, matchId: string) => Promise<void>;
 }) => {
   const { authStore } = useAuthStore();
@@ -125,7 +135,7 @@ const MatchListItem = ({
       />
       <CardContent className="space-y-6">
         <MatchInfo match={match} />
-        <LineupInfo match={match} />
+        <LineupInfo match={match} occupiedPlayers={occupiedPlayers} />
       </CardContent>
       {match.lineup.length === 0 && (
         <MatchAvailability
@@ -183,6 +193,9 @@ const MatchCardHeader = ({
       track("delete-match");
       showMessage("Spiel erfolgreich gelöscht");
       queryClient.invalidateQueries({ queryKey: [`fetch-matches-${teamSlug}`] });
+      queryClient.invalidateQueries({
+        queryKey: [`occupied-players-${teamSlug}`],
+      });
     }
   };
 
@@ -279,7 +292,13 @@ const MatchInfoItem = ({
   );
 };
 
-const LineupInfo = ({ match }: { match: MatchDTO }) => {
+const LineupInfo = ({
+  match,
+  occupiedPlayers,
+}: {
+  match: MatchDTO;
+  occupiedPlayers: OccupiedPlayerDTO[];
+}) => {
   const { lineup } = match;
   const noLineup = lineup.length === 0;
   const showSelectLineup = noLineup && isLeaderOfTeam();
@@ -316,10 +335,10 @@ const LineupInfo = ({ match }: { match: MatchDTO }) => {
       {!noLineup && (
         <div className="space-y-1 mt-2">
           {lineup.map((p, i) => (
-            <div className="flex items-center gap-1.5" key={p.id}>
+            <div className="flex items-start gap-1.5" key={p.id}>
               <div
                 className={cn(
-                  "size-5 flex items-center justify-center rounded-full text-sm font-medium",
+                  "size-5 shrink-0 flex items-center justify-center rounded-full text-sm font-medium",
                   p.id !== playerId && "bg-secondary text-secondary-foreground",
                   p.id === playerId && "bg-primary text-primary-foreground",
                 )}
@@ -328,6 +347,10 @@ const LineupInfo = ({ match }: { match: MatchDTO }) => {
               </div>
               <div className="text-sm">
                 {p.id === playerId ? "Du" : p.fullName}
+                <OccupiedHint
+                  occupied={occupiedPlayers.filter((o) => o.playerId === p.id)}
+                  prefix="Auch "
+                />
               </div>
             </div>
           ))}

@@ -1,19 +1,23 @@
 import { cn } from "@/lib/utils";
-import { SingleMatchDTO } from "@/types/match";
+import { OccupiedPlayerDTO, SingleMatchDTO } from "@/types/match";
 import { PlayerOfTeamDTO } from "@/types/player";
 import { Tick01Icon } from "hugeicons-react";
 import { PlusIcon, XIcon } from "lucide-react";
+import OccupiedHint from "./occupied-hint";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 
 const LineupSelection = ({
   match,
   players,
+  occupiedPlayers,
   onSelectPlayer,
   onRemovePlayer,
 }: {
   match?: SingleMatchDTO | null;
   players?: PlayerOfTeamDTO[];
+  /** Players in overlapping matches, limited to this match */
+  occupiedPlayers: OccupiedPlayerDTO[];
   onSelectPlayer: (player: PlayerOfTeamDTO) => void;
   onRemovePlayer: (player: PlayerOfTeamDTO) => void;
 }) => {
@@ -56,11 +60,17 @@ const LineupSelection = ({
                 )}
                 strokeWidth={2}
               />
-              {p.fullName}
+              <span className="min-w-0 space-y-0.5">
+                <span className="block">{p.fullName}</span>
+                <OccupiedHint
+                  occupied={occupiedPlayers.filter((o) => o.playerId === p.id)}
+                  highlighted={isSelected}
+                />
+              </span>
               {availability === "AVAILABLE" && (
                 <Badge
                   variant="positive"
-                  className="ml-auto transition-none"
+                  className="ml-auto shrink-0 transition-none"
                   transparent={isSelected}
                 >
                   Hat Zeit
@@ -69,7 +79,7 @@ const LineupSelection = ({
               {availability === "UNAVAILABLE" && (
                 <Badge
                   variant="negative"
-                  className="ml-auto transition-none"
+                  className="ml-auto shrink-0 transition-none"
                   transparent={isSelected}
                 >
                   Keine Zeit
@@ -78,7 +88,7 @@ const LineupSelection = ({
               {availability === "UNKNOWN" && (
                 <Badge
                   variant="neutral"
-                  className="ml-auto transition-none"
+                  className="ml-auto shrink-0 transition-none"
                   transparent={isSelected}
                 >
                   Vielleicht
@@ -87,7 +97,7 @@ const LineupSelection = ({
               {availability === "NOT_RESPONDED" && (
                 <Badge
                   variant="outline"
-                  className="ml-auto transition-none"
+                  className="ml-auto shrink-0 transition-none"
                   transparent={isSelected}
                 >
                   Unbekannt
@@ -98,9 +108,15 @@ const LineupSelection = ({
         })}
         {replacementPlayers?.map((p) => (
           <div key={p.id} className="flex gap-1.5">
-            <div className="bg-primary text-primary-foreground grow rounded-md flex items-center px-1.5 gap-1">
+            <div className="bg-primary text-primary-foreground grow rounded-md flex items-center px-1.5 py-1.5 gap-1">
               <Tick01Icon className="size-5 shrink-0" strokeWidth={2} />
-              {p.fullName} (Ersatz)
+              <span className="min-w-0 space-y-0.5">
+                <span className="block">{p.fullName} (Ersatz)</span>
+                <OccupiedHint
+                  occupied={occupiedPlayers.filter((o) => o.playerId === p.id)}
+                  highlighted
+                />
+              </span>
             </div>
             <Button size="icon" onClick={() => onRemovePlayer(p)}>
               <XIcon />

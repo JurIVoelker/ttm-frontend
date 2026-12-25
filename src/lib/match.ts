@@ -1,4 +1,4 @@
-import { MatchDTO } from "@/types/match";
+import { MatchDTO, OccupiedPlayerDTO } from "@/types/match";
 import { PlayerOfTeamDTO } from "@/types/player";
 import { differenceInCalendarDays, format } from "date-fns";
 
@@ -7,6 +7,13 @@ export const getWeekdayName = (date: Date) => {
     weekday: "long",
   }).format(date);
 };
+
+/** e.g. "Erwachsene II, 18:00 Uhr" */
+export const formatOccupiedMatch = ({
+  teamName,
+  time,
+}: OccupiedPlayerDTO["otherMatch"]) =>
+  `${teamName}, ${format(new Date(time), "HH:mm")} Uhr`;
 
 export const getInfoTextString = (
   match: MatchDTO,
