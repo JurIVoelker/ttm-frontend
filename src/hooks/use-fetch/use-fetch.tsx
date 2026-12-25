@@ -7,10 +7,11 @@ interface FetchDataProps {
   body?: object;
   ready?: boolean;
   queryKey: string;
+  hideMessages?: boolean;
 }
 
 export function useFetchData<T>(props: FetchDataProps) {
-  const { method, path, body, ready = true, queryKey } = props;
+  const { method, path, body, ready = true, queryKey, hideMessages } = props;
 
   return useQuery<T>({
     queryKey: [queryKey],
@@ -22,6 +23,7 @@ export function useFetchData<T>(props: FetchDataProps) {
         path,
         method,
         body,
+        options: { hideMessages },
       });
 
       if (!response.ok) {

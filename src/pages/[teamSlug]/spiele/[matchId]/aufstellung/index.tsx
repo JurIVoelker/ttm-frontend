@@ -1,10 +1,14 @@
 import Layout from "@/components/layout";
 import LineupSelection from "@/components/lineup-selection";
 import NavigationButtons from "@/components/navigation-buttons";
+import OccupiedConfirmDialog, {
+  OccupiedLineupPlayer,
+} from "@/components/occupied-confirm-dialog";
 import ReplacementPlayerDrawer from "@/components/replacement-player-drawer";
 import Title from "@/components/title";
 import { Badge } from "@/components/ui/badge";
 import useFetchMatchById from "@/hooks/use-fetch/use-fetch-match-by-id";
+import useFetchOccupiedPlayers from "@/hooks/use-fetch/use-fetch-occupied-players";
 import { useFetchPlayersByTeamSlug } from "@/hooks/use-fetch/use-fetch-players-by-team-slug";
 import { useFetchTeamPositions } from "@/hooks/use-fetch/use-fetch-team-positions";
 import { sendRequest } from "@/lib/fetch-utils";
@@ -12,11 +16,12 @@ import { showMessage } from "@/lib/message";
 import { queryClient } from "@/lib/query";
 import { groupPlayersToOtherTeams } from "@/lib/team";
 import { mainStore } from "@/store/main-store";
-import { SingleMatchDTO } from "@/types/match";
+import { OccupiedPlayerDTO, SingleMatchDTO } from "@/types/match";
 import { PlayerOfTeamDTO } from "@/types/player";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/router";
 import { useState } from "react";
+import { TriangleAlertIcon } from "lucide-react";
 import { track } from "@/lib/umami";
 
 type LineupErrorResponse = {
@@ -63,13 +68,22 @@ const LineupPage = () => {
   const teams = mainStore((state) => state.teams);
 
   const [loading, setLoading] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [playersToConfirm, setPlayersToConfirm] = useState<
+    OccupiedLineupPlayer[]
+  >([]);
   const { push } = useRouter();
 
   const match = useFetchMatchById({ matchId });
   const players = useFetchPlayersByTeamSlug();
   const teamPositions = useFetchTeamPositions();
 
+  const occupied = useFetchOccupiedPlayers();
+
   const lineup = match.data?.lineup || [];
+  const occupiedPlayers = (occupied.data || []).filter(
+    (o) => o.matchId === matchId,
+  );
 
   const otherTeams = groupPlayersToOtherTeams({
     currentTeam: teams.find((t) => t.slug === teamSlug),
@@ -82,9 +96,13 @@ const LineupPage = () => {
   const onSelectPlayerReplacementPlayers = (
     selectedPlayers: PlayerOfTeamDTO[],
   ) => {
+    // The drawer also hands back regular players who are already selected
+    const newPlayers = selectedPlayers.filter((p) =>
+      lineup.every((lp) => lp.id !== p.id),
+    );
     queryClient.setQueryData(matchQueryKey, {
       ...match.data,
-      lineup: [...(lineup || []), ...selectedPlayers],
+      lineup: [...lineup, ...newPlayers],
     } as SingleMatchDTO);
   };
 
@@ -107,7 +125,30 @@ const LineupPage = () => {
     }
   };
 
+  const getOccupiedLineupPlayers = (all: OccupiedPlayerDTO[]) =>
+    lineup
+      .map(({ id, fullName }) => ({
+        id,
+        fullName,
+        occupied: all.filter((o) => o.matchId === matchId && o.playerId === id),
+      }))
+      .filter((p) => p.occupied.length > 0);
+
   const onSave = async () => {
+    setLoading(true);
+    // Another team may have set its lineup since this page was opened
+    const { data } = await occupied.refetch();
+    const occupiedLineupPlayers = getOccupiedLineupPlayers(data || []);
+    if (occupiedLineupPlayers.length > 0) {
+      setPlayersToConfirm(occupiedLineupPlayers);
+      setConfirmOpen(true);
+      setLoading(false);
+      return;
+    }
+    await saveLineup();
+  };
+
+  const saveLineup = async () => {
     setLoading(true);
     const res = await sendRequest({
       path: `/api/match/${teamSlug}/lineup/${matchId}`,
@@ -151,6 +192,17 @@ const LineupPage = () => {
         </Badge>{" "}
         kannst du sehen, ob sie Zeit haben. Spieler mit der Plakette{" "}
         <Badge variant="outline">Unbekannt</Badge> haben noch nicht abgestimmt.
+        Spieler mit{" "}
+        <TriangleAlertIcon
+          className="inline size-4 -translate-y-px text-neutral-dark"
+          aria-label="Warnzeichen"
+        />{" "}
+        sind zu dieser Zeit schon in einer anderen Aufstellung.
+        {occupied.isError && (
+          <p className="mt-2 text-neutral-dark">
+            Doppelte Aufstellungen konnten nicht geprüft werden.
+          </p>
+        )}
       </div>
       <NavigationButtons
         onSave={onSave}
@@ -161,14 +213,22 @@ const LineupPage = () => {
       <LineupSelection
         match={match.data}
         players={players.data?.players}
+        occupiedPlayers={occupiedPlayers}
         onSelectPlayer={onSelectPlayer}
         onRemovePlayer={onRemovePlayer}
       />
       <ReplacementPlayerDrawer
         selectedPlayers={lineup}
+        occupiedPlayers={occupiedPlayers}
         teams={otherTeams}
         onSelectPlayers={onSelectPlayerReplacementPlayers}
         className="mt-6"
+      />
+      <OccupiedConfirmDialog
+        open={confirmOpen}
+        players={playersToConfirm}
+        onOpenChange={setConfirmOpen}
+        onConfirm={saveLineup}
       />
     </Layout>
   );
