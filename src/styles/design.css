@@ -39,7 +39,6 @@
   --neutral-border: #dcbd7d;
   --destructive: #bf2433;
   --destructive-foreground: #ffffff;
-  --glassy-border: rgba(255, 255, 255, 0.84);
   --apple-blue: #0071e3;
 
   --card-foreground: var(--foreground);
@@ -84,7 +83,6 @@
   --neutral-border: #83692f;
   --destructive: #f0747c;
   --destructive-foreground: #2b0508;
-  --glassy-border: rgba(255, 255, 255, 0.04);
   --apple-blue: #0a84ff;
 }
 
