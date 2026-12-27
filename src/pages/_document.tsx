@@ -1,12 +1,10 @@
-import { DEFAULT_ACCENT, ACCENT_INIT_SCRIPT } from "@/lib/accent";
 import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
   return (
-    // next-themes and the accent script change <html> before hydration
-    <Html lang="de" data-accent={DEFAULT_ACCENT} suppressHydrationWarning>
+    // next-themes changes <html> before hydration
+    <Html lang="de" suppressHydrationWarning>
       <Head>
-        <script dangerouslySetInnerHTML={{ __html: ACCENT_INIT_SCRIPT }} />
         <meta
           name="description"
           content="Verwalte deine Tischtennis-Mannschaft und bleibe immer auf dem Laufenden."
@@ -15,7 +13,7 @@ export default function Document() {
         <meta name="theme-color" content="#232839" media="(prefers-color-scheme: dark)" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
-        <link rel="icon" href="/icons/logo-apricot.svg" type="image/svg+xml" />
+        <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/icons/app-180.png" />
         {process.env.NEXT_PUBLIC_UMAMI_ENV !== "prod" ? (
           <script

@@ -1,6 +1,6 @@
 /**
- * Draws the logo in every accent and renders the app icons.
- *   node scripts/logos.mjs [accent]   (default: apricot)
+ * Draws the logo and renders the app icons.
+ *   node scripts/logos.mjs
  * Everything important stays inside the maskable safe zone (circle, r = 40 %).
  */
 import { writeFileSync } from "node:fs";
@@ -33,31 +33,20 @@ const field = (color) =>
     Math.hypot(x - 256, y - 256) > 190 ? 0 : 30 - Math.hypot(x - 330, y - 182) / 36,
   );
 
-// Ground and pimples; keys and colors belong to the accents in styles/design.css
-const LOGOS = Object.fromEntries(
-  Object.entries({
-    apricot: ["#2b3a75", "#f6b48a"],
-    kupfer: ["#2b3a75", "#e09a69"],
-    mandarine: ["#2b3a75", "#f79a3e"],
-  }).map(([name, [back, dots]]) => [name, svg(ground(back) + field(dots))]),
-);
-
-const variant = process.argv[2] ?? "apricot";
-if (!LOGOS[variant]) throw new Error(`Unknown accent: ${variant}`);
-
-for (const [name, content] of Object.entries(LOGOS))
-  writeFileSync(`public/icons/logo-${name}.svg`, content);
+// Night blue and apricot, see styles/design.css
+const logo = svg(ground("#2b3a75") + field("#f6b48a"));
+writeFileSync("public/icons/logo.svg", logo);
 
 const png = (source, size) =>
   sharp(Buffer.from(source), { density: 300 }).resize(size, size).png().toBuffer();
 
 // The margin of the safe zone makes the motif too small where nothing is masked,
 // so the plain icons are cropped a little tighter (web.dev/articles/maskable-icon)
-const tight = LOGOS[variant].replace("0 0 512 512", "36 36 440 440");
+const tight = logo.replace("0 0 512 512", "36 36 440 440");
 for (const size of [180, 192, 512])
   writeFileSync(`public/icons/app-${size}.png`, await png(tight, size));
 for (const size of [192, 512])
-  writeFileSync(`public/icons/maskable-${size}.png`, await png(LOGOS[variant], size));
+  writeFileSync(`public/icons/maskable-${size}.png`, await png(logo, size));
 
 // Android only uses the alpha channel of the badge
 const badge = svg(field("#fff")).replace("0 0 512 512", "56 56 400 400");

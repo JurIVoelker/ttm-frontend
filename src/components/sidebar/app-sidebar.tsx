@@ -21,7 +21,6 @@ import {
 } from "hugeicons-react";
 import { isAdmin, isLeader, isPlayer } from "@/lib/permission";
 import Brand from "../brand";
-import AccentToggle from "../accent-toggle";
 import ThemeToggle from "../theme-toggle";
 import useAuthStore from "@/hooks/use-auth-store";
 import { sendRequest } from "@/lib/fetch-utils";
@@ -102,7 +101,6 @@ const AppSidebar = () => {
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
-          <AccentToggle />
           <ThemeToggle />
           {previlegedRole && (
             <ConfirmDialog

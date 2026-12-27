@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** App logo with name; the logo follows the active accent (see design.css). */
+/** App logo with name. */
 const Brand = ({ className }: { className?: string }) => (
   <div className={cn("flex items-center gap-2.5", className)}>
     <span className="brand-mark" aria-hidden="true" />
