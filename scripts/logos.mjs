@@ -1,5 +1,5 @@
 /**
- * Draws the logo, the app icons and the pimples of the match date bars.
+ * Draws the logo, the app icons and the pimple patterns.
  *   node scripts/logos.mjs
  * Run it again after changing the motif or its size.
  */
@@ -60,16 +60,19 @@ for (const size of [180, 192, 512])
 for (const size of [192, 512])
   writeFileSync(`public/icons/maskable-${size}.png`, await png(maskable, size));
 
-// Pimples of the match date bars: they shrink to the left until they are gone. Used as a
-// mask, so only the shape counts
-const row = Array.from(
-  { length: 26 },
-  (_, i) => `<circle cx="${i * 12 + 6}" cy="6" r="${((i / 25) * 3.2).toFixed(2)}"/>`,
-).join("");
-writeFileSync(
-  "public/icons/pimple-row.svg",
-  `<svg xmlns="http://www.w3.org/2000/svg" width="312" height="12" viewBox="0 0 312 12">${row}</svg>\n`,
-);
+// One row of pimples that shrink to the left until they are gone. Used as a mask in
+// styles/design.css and repeated downwards, so only the shape counts
+const pimpleRow = (count, step, max) => {
+  const dots = Array.from(
+    { length: count },
+    (_, i) =>
+      `<circle cx="${(i + 0.5) * step}" cy="${step / 2}" r="${((i / (count - 1)) * max).toFixed(2)}"/>`,
+  ).join("");
+  const width = count * step;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${step}" viewBox="0 0 ${width} ${step}" preserveAspectRatio="none">${dots}</svg>\n`;
+};
+writeFileSync("public/icons/pimple-row-title.svg", pimpleRow(50, 12, 3.6));
+writeFileSync("public/icons/pimple-row-match.svg", pimpleRow(40, 8, 2.4));
 
 // Android only uses the alpha channel of the badge
 const badge = svg(coarseField("#fff")).replace("0 0 512 512", "56 56 400 400");

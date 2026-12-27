@@ -110,7 +110,7 @@
 }
 
 /* Page title: quiet tinted panel, a round pimpled
-   rubber on phones, long fading pimples on wider screens */
+   rubber on phones, pimples shrinking to nothing on wider screens */
 .title-board {
   position: relative;
   display: flex;
@@ -151,7 +151,7 @@
   background:
     radial-gradient(
         circle,
-        color-mix(in srgb, var(--primary), #fff 34%) 0 2.4px,
+        color-mix(in srgb, var(--primary), #fff 20%) 0 2.4px,
         transparent 3px
       )
       center / 12px 12px,
@@ -161,14 +161,13 @@
 @media (min-width: 48rem) {
   .title-art::before {
     inset: 0 0 0 auto;
-    width: 230%;
+    width: 600px;
     aspect-ratio: auto;
     transform: none;
     border-radius: 0;
-    background: radial-gradient(circle, var(--primary-text) 0 2.4px, transparent 3px) right
-      center / 12px 12px;
-    opacity: 0.45;
-    mask-image: linear-gradient(90deg, transparent, #000);
+    background: var(--primary-text);
+    opacity: 0.3;
+    mask: url("/icons/pimple-row-title.svg") right / 600px 12px no-repeat round;
   }
 }
 
@@ -195,7 +194,7 @@
   z-index: -1;
   background: currentColor;
   opacity: 0.16;
-  mask: url("/icons/pimple-row.svg") right center / 312px 12px repeat-y;
+  mask: url("/icons/pimple-row-match.svg") right / 320px 8px no-repeat round;
 }
 .match-board[data-home="false"] {
   color: var(--away-foreground);
