@@ -13,6 +13,7 @@ const badgeVariants = cva(
         default:
           "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
         ball: "border-transparent bg-ball text-ball-foreground",
+        cup: "border-transparent bg-cup text-cup-foreground",
         secondary:
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive:
@@ -21,7 +22,7 @@ const badgeVariants = cva(
         positive: "border-positive-border bg-positive-light text-positive-dark",
         negative: "border-negative-border bg-negative-light text-negative-dark",
         neutral: "border-neutral-border bg-neutral-light text-neutral-dark",
-        transparent: "bg-transparent border-background/40 text-background",
+        transparent: "bg-transparent border-primary-foreground/50 text-primary-foreground",
       },
     },
     defaultVariants: {

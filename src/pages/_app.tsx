@@ -8,21 +8,14 @@ import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client
 import { ThemeProvider } from "next-themes";
 import type { AppProps } from "next/app";
 import Head from "next/head";
-import { Archivo, Barlow, Barlow_Condensed, Rubik } from "next/font/google";
+import { Archivo, Rubik } from "next/font/google";
 import { useEffect, useLayoutEffect } from "react";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
-// Only loaded by the browser when their design is active
-const rubik = Rubik({ subsets: ["latin"], display: "swap", preload: false });
-const barlow = Barlow({
+const rubik = Rubik({ subsets: ["latin"], display: "swap" });
+// Only loaded by the browser when the "Tisch" design is active
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  preload: false,
-});
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+  axes: ["wdth"],
   display: "swap",
   preload: false,
 });
@@ -61,8 +54,6 @@ export default function App({ Component, pageProps }: AppProps) {
           :root {
             --font-archivo: ${archivo.style.fontFamily};
             --font-rubik: ${rubik.style.fontFamily};
-            --font-barlow: ${barlow.style.fontFamily};
-            --font-barlow-condensed: ${barlowCondensed.style.fontFamily};
           }
         `}</style>
         <div className="min-h-screen w-full">

@@ -15,7 +15,7 @@ export default function Document() {
         <meta name="theme-color" content="#1a3a42" media="(prefers-color-scheme: dark)" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
-        <link rel="icon" href="/icons/logo-tisch.svg" type="image/svg+xml" />
+        <link rel="icon" href="/icons/logo-noppen.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/icons/app-180.png" />
         {process.env.NEXT_PUBLIC_UMAMI_ENV !== "prod" ? (
           <script

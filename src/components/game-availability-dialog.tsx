@@ -36,7 +36,8 @@ const GameAvailabilityDialog = ({
           {votes.length > 0 ? (
             <>
               <Info />
-              Abstimmungen anzeigen ({votes.length})
+              Abstimmungen ({votes.length} von{" "}
+              {votes.length + notVotedPlayers.length})
             </>
           ) : (
             <>Noch keine Abstimmungen</>

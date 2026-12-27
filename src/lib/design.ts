@@ -1,13 +1,12 @@
 /** Design directions; the tokens and shapes live in styles/designs.css. */
 export const DESIGNS = {
+  noppen: "Noppen",
   tisch: "Tisch",
-  belag: "Belag",
-  zaehlgeraet: "Zählgerät",
 } as const;
 
 export type Design = keyof typeof DESIGNS;
 
-export const DEFAULT_DESIGN: Design = "tisch";
+export const DEFAULT_DESIGN: Design = "noppen";
 export const DESIGN_STORAGE_KEY = "ttm-design";
 
 const isDesign = (value: string | undefined): value is Design =>

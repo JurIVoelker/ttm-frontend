@@ -10,6 +10,8 @@
   --font-sans: var(--font-body);
   /* Readable brand color for text; --primary is only used as a surface */
   --text-color-primary: var(--primary-text);
+  --color-cup: var(--cup);
+  --color-cup-foreground: var(--cup-foreground);
   --color-ball: var(--ball);
   --color-ball-foreground: var(--ball-foreground);
   --color-sidebar-ring: var(--sidebar-ring);

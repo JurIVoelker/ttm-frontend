@@ -17,9 +17,11 @@ import { MoreHorizontal, PlusIcon, XIcon } from "lucide-react";
 import { Badge } from "./ui/badge";
 import {
   Copy01Icon,
+  HelpCircleIcon,
   LeftToRightListNumberIcon,
   Location01Icon,
   PencilEdit02Icon,
+  Tick01Icon,
 } from "hugeicons-react";
 import { useState } from "react";
 import {
@@ -96,7 +98,7 @@ const MatchList = ({
           href={`${teamSlug}/spiele/neu`}
           className="rounded-2xl animate-pop-in-subtle"
         >
-          <Card className="flex justify-center items-center hover:bg-secondary/70 h-full min-h-40">
+          <Card className="net-tile flex justify-center items-center hover:bg-secondary/70 h-full min-h-40">
             <PlusIcon className="text-primary" />
           </Card>
         </Link>
@@ -125,15 +127,19 @@ const MatchListItem = ({
   return (
     <Card
       id={`match-card-${match.id}`}
-      className="rounded-2xl animate-pop-in-subtle pt-0 gap-4 overflow-hidden"
+      className="rounded-2xl animate-pop-in-subtle pt-0 gap-2 overflow-hidden"
     >
-      <MatchBoard time={match.time} isHomeGame={match.isHomeGame} />
+      <MatchBoard
+        time={match.time}
+        isHomeGame={match.isHomeGame}
+        isCup={match.type === "CUP"}
+      />
       <MatchCardHeader
         title={match.enemyName}
         match={match}
         allPlayers={allPlayers}
       />
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-4">
         <MatchInfo match={match} />
         <LineupInfo match={match} occupiedPlayers={occupiedPlayers} />
       </CardContent>
@@ -266,7 +272,7 @@ const MatchInfo = ({ match }: { match: MatchDTO }) => (
       <Badge variant={match.isHomeGame ? "default" : "secondary"}>
         {match.isHomeGame ? "Heimspiel" : "Auswärtsspiel"}
       </Badge>
-      {match.type === "CUP" && <Badge variant="outline">Pokalspiel</Badge>}
+      {match.type === "CUP" && <Badge variant="cup">Pokalspiel</Badge>}
     </div>
     <MatchInfoItem
       Icon={Location01Icon}
@@ -425,7 +431,7 @@ const MatchAvailability = ({
   };
 
   return (
-    <CardFooter className="block">
+    <CardFooter className="block mt-2">
       <h3 className="text-sm font-semibold mb-3">
         {leaderButNotPlayer
           ? "Abstimmungen der Spieler"
@@ -434,24 +440,30 @@ const MatchAvailability = ({
       {playerOfTeam && (
         <div className="flex gap-2 mb-2">
           <Button
-            className="grow"
+            className="grow gap-1 px-2 has-[>svg]:px-2"
             variant={availability === "AVAILABLE" ? "positive" : "outline"}
             onClick={() => onVote("AVAILABLE")}
+            aria-pressed={availability === "AVAILABLE"}
           >
+            <Tick01Icon strokeWidth={2} />
             Ja
           </Button>
           <Button
-            className="grow"
+            className="grow gap-1 px-2 has-[>svg]:px-2"
             variant={availability === "UNKNOWN" ? "neutral" : "outline"}
             onClick={() => onVote("UNKNOWN")}
+            aria-pressed={availability === "UNKNOWN"}
           >
+            <HelpCircleIcon strokeWidth={2} />
             Vielleicht
           </Button>
           <Button
-            className="grow"
+            className="grow gap-1 px-2 has-[>svg]:px-2"
             variant={availability === "UNAVAILABLE" ? "negative" : "outline"}
             onClick={() => onVote("UNAVAILABLE")}
+            aria-pressed={availability === "UNAVAILABLE"}
           >
+            <XIcon strokeWidth={2} />
             Nein
           </Button>
         </div>

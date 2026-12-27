@@ -1,14 +1,23 @@
 import { format } from "date-fns";
 import { de } from "date-fns/locale/de";
 
-/** Date and time of a match; drawn as table, racket or score counter by the design. */
-const MatchBoard = ({ time, isHomeGame }: { time: Date; isHomeGame: boolean }) => {
+/** Date and time of a match; the patterns behind it come from the design. */
+const MatchBoard = ({
+  time,
+  isHomeGame,
+  isCup,
+}: {
+  time: Date;
+  isHomeGame: boolean;
+  isCup: boolean;
+}) => {
   const date = new Date(time);
   return (
     <time
       className="match-board"
       dateTime={date.toISOString()}
       data-home={isHomeGame}
+      data-cup={isCup}
       aria-label={format(date, "EEEE, d. MMMM yyyy, HH:mm 'Uhr'", { locale: de })}
     >
       <span className="mb-weekday">{format(date, "EEEEEE", { locale: de })}</span>

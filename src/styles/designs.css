@@ -17,6 +17,9 @@
   --neutral-dark: #75500f;
   --neutral-light: #fdf0cf;
   --neutral-border: #dcbd7d;
+  /* Cup matches are gold in every design */
+  --cup: #e2ac2e;
+  --cup-foreground: #2a1c00;
   --destructive: #bf2433;
   --destructive-foreground: #ffffff;
   --glassy-border: rgba(255, 255, 255, 0.84);
@@ -53,6 +56,47 @@
   --destructive-foreground: #2b0508;
   --glassy-border: rgba(255, 255, 255, 0.04);
   --apple-blue: #0a84ff;
+}
+
+/* ---------- Noppen: petrol and gold, pimples and net as patterns ---------- */
+
+[data-design="noppen"] {
+  --radius: 0.75rem;
+  --font-body: var(--font-rubik), system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --background: #f1f5f4;
+  --foreground: #0e2429;
+  --card: #ffffff;
+  --primary: #1c5f6c;
+  --primary-text: #1c5f6c;
+  --secondary: #dbe8e8;
+  --secondary-foreground: #123b43;
+  --muted: #e4ecec;
+  --muted-foreground: #4d6367;
+  --border: #c7d6d6;
+  --sidebar: #e6eeed;
+  --ball: #ff8b2b;
+  --ball-foreground: #2b1200;
+  --panel: #0f3a43;
+  --rubber: #e2ac2e;
+  --pimple: #a87610;
+  --net: #1c5f6c;
+}
+
+[data-design="noppen"].dark {
+  --background: #0b1c20;
+  --foreground: #e6f0f0;
+  --card: #132c32;
+  --primary: #2a7886;
+  --primary-text: #82c8d3;
+  --secondary: #1d4049;
+  --secondary-foreground: #d5e9eb;
+  --muted: #1a383f;
+  --muted-foreground: #9db6ba;
+  --border: #2a4a52;
+  --sidebar: #0f252a;
+  --panel: #1a4650;
+  --net: #82c8d3;
 }
 
 /* ---------- Tisch: petrol table, white lines, net, orange ball ---------- */
@@ -93,109 +137,6 @@
   --board-line: #f1f7f7;
 }
 
-/* ---------- Belag: pink forehand, black backhand, pimples ---------- */
-
-[data-design="belag"] {
-  --radius: 1rem;
-  --font-body: var(--font-rubik), system-ui, sans-serif;
-  --font-display: var(--font-body);
-  --background: #f7f2f5;
-  --foreground: #1b1519;
-  --card: #ffffff;
-  --primary: #c2185f;
-  --primary-text: #b01555;
-  --secondary: #f7e0ea;
-  --secondary-foreground: #5e0e30;
-  --muted: #efe7eb;
-  --muted-foreground: #6b5b64;
-  --border: #e2d4db;
-  --sidebar: #1b1519;
-  --ball: #1b1519;
-  --ball-foreground: #ffffff;
-  --forehand: #c2185f;
-  --backhand: #1b1519;
-  /* Orange red, so "Nein" doesn't look like the brand pink */
-  --negative-dark: #9c3108;
-  --negative-light: #ffe4d6;
-  --negative-border: #eda883;
-  --destructive: #b83a0b;
-}
-
-[data-design="belag"].dark {
-  --background: #151014;
-  --foreground: #f6eff2;
-  --card: #231b20;
-  --primary: #cc2569;
-  --primary-text: #ff93bd;
-  --secondary: #40222f;
-  --secondary-foreground: #ffd6e5;
-  --muted: #2e242a;
-  --muted-foreground: #baa8b1;
-  --border: #41333b;
-  --sidebar: #0c090b;
-  --ball: #ffffff;
-  --ball-foreground: #1b1519;
-  --forehand: #cc2569;
-  --backhand: #0c090b;
-  --negative-dark: #ffb898;
-  --negative-light: #552a17;
-  --negative-border: #91502f;
-  --destructive: #ff8f5e;
-}
-
-/* The sidebar is the black side of the racket in both modes */
-[data-design="belag"] :is([data-slot="sidebar-inner"], [data-slot="sidebar"][data-mobile="true"]) {
-  --foreground: #f6eff2;
-  --primary-text: #ff93bd;
-  --secondary: #33282e;
-  --secondary-foreground: #f6eff2;
-  --border: #3d3037;
-  --sidebar-foreground: #f6eff2;
-  --sidebar-accent: #33282e;
-  --sidebar-accent-foreground: #f6eff2;
-  --sidebar-border: #3d3037;
-}
-
-/* ---------- Zählgerät: flip counter plates, blue table, yellow ---------- */
-
-[data-design="zaehlgeraet"] {
-  --radius: 0.25rem;
-  --chip-radius: 0.2rem;
-  --font-body: var(--font-barlow), system-ui, sans-serif;
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
-  --background: #f1f3f9;
-  --foreground: #10131f;
-  --card: #ffffff;
-  --primary: #1d3fbf;
-  --primary-text: #1d3fbf;
-  --secondary: #dfe5fb;
-  --secondary-foreground: #16297a;
-  --muted: #e6e9f3;
-  --muted-foreground: #555b72;
-  --border: #cbd1e3;
-  --sidebar: #ffffff;
-  --ball: #ffd21f;
-  --ball-foreground: #1c1600;
-  --plate: #171a24;
-  --frame: #1d3fbf;
-}
-
-[data-design="zaehlgeraet"].dark {
-  --background: #0d1226;
-  --foreground: #eaedfa;
-  --card: #171e3b;
-  --primary: #3d5fe0;
-  --primary-text: #a3b6ff;
-  --secondary: #263161;
-  --secondary-foreground: #dbe3ff;
-  --muted: #202950;
-  --muted-foreground: #a4acca;
-  --border: #323d6c;
-  --sidebar: #111733;
-  --plate: #060811;
-  --frame: #2f4fce;
-}
-
 /* ================= Shared parts ================= */
 
 .brand-mark {
@@ -203,15 +144,11 @@
   height: 2rem;
   flex-shrink: 0;
   border-radius: 0.5rem;
-  background: center / cover url("/icons/logo-tisch.svg");
+  background: center / cover url("/icons/logo-noppen.svg");
 }
-[data-design="belag"] .brand-mark {
-  background-image: url("/icons/logo-belag.svg");
+[data-design="tisch"] .brand-mark {
+  background-image: url("/icons/logo-tisch.svg");
 }
-[data-design="zaehlgeraet"] .brand-mark {
-  background-image: url("/icons/logo-zaehlgeraet.svg");
-}
-
 .brand-name,
 .title-board h1,
 .match-board,
@@ -265,6 +202,77 @@
 }
 .mb-time {
   margin-left: auto;
+}
+
+/* ================= Noppen ================= */
+
+/* Wide net behind the top of the page */
+[data-design="noppen"] [data-slot="sidebar-wrapper"] {
+  --line: color-mix(in srgb, var(--net) 13%, transparent);
+  background:
+    linear-gradient(transparent, var(--background) 22rem) no-repeat,
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+
+[data-design="noppen"] .title-board {
+  overflow: hidden;
+  min-height: 6rem;
+  border-radius: 1.25rem;
+  background: var(--panel);
+}
+[data-design="noppen"] .title-board h1 {
+  padding: 1.25rem 1rem 1.25rem 1.5rem;
+}
+/* Racket blade with pimples reaching in from the right */
+[data-design="noppen"] .title-art::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  width: max(11rem, 115%);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--pimple) 0 2.4px, transparent 3px) center / 12px 12px,
+    var(--rubber);
+}
+/* Home: pimples, away: net. The pattern stays between date and time */
+[data-design="noppen"] .match-board {
+  --surface: var(--primary);
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  font-size: 1.3rem;
+  color: #fff;
+  background:
+    linear-gradient(90deg, var(--surface) 38%, transparent 50% 56%, var(--surface) 67%),
+    radial-gradient(circle, #ffffff70 0 2px, transparent 2.6px) center / 10px 10px,
+    var(--surface);
+}
+[data-design="noppen"] .match-board[data-home="false"] {
+  --surface: var(--secondary);
+  --line: color-mix(in srgb, var(--net) 55%, transparent);
+  color: var(--secondary-foreground);
+  background:
+    linear-gradient(90deg, var(--surface) 38%, transparent 50% 56%, var(--surface) 67%),
+    linear-gradient(var(--line) 1px, transparent 1px) center / 9px 9px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) center / 9px 9px,
+    var(--surface);
+}
+[data-design="noppen"] .match-board[data-cup="true"] {
+  box-shadow: inset 0 -4px var(--cup);
+}
+[data-design="noppen"] .mb-weekday {
+  font-weight: 500;
+}
+[data-design="noppen"] .net-tile {
+  --line: color-mix(in srgb, var(--net) 16%, transparent);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: center;
 }
 
 /* ================= Tisch ================= */
@@ -334,6 +342,9 @@
     repeating-linear-gradient(0deg, #ffffff59 0 1px, transparent 1px 5px),
     color-mix(in srgb, var(--board), #000 38%);
 }
+[data-design="tisch"] .match-board[data-cup="true"]::after {
+  border-top-color: var(--cup) !important;
+}
 /* Away: the light side */
 [data-design="tisch"] .match-board[data-home="false"] {
   color: var(--secondary-foreground);
@@ -344,153 +355,4 @@
 }
 [data-design="tisch"] .mb-weekday {
   font-weight: 500;
-}
-
-/* ================= Belag ================= */
-
-[data-design="belag"] .title-board {
-  overflow: hidden;
-  border-radius: 1.5rem;
-  background: var(--backhand);
-}
-[data-design="belag"].dark .title-board {
-  background: #2e242a;
-}
-[data-design="belag"] .title-board h1 {
-  padding: 1.25rem 1rem 1.25rem 1.5rem;
-}
-/* Racket blade reaching in from the right, covered with pimples */
-[data-design="belag"] .title-art::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 5%;
-  width: 11rem;
-  aspect-ratio: 1;
-  transform: translateY(-50%);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #ffffff3d 0 2px, transparent 2.6px) center / 11px 11px,
-    var(--forehand);
-}
-[data-design="belag"] .title-art::after {
-  content: "";
-  position: absolute;
-  left: -8%;
-  bottom: 1.1rem;
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 50%;
-  background: #fff;
-}
-
-[data-design="belag"] .match-board {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 1rem;
-  row-gap: 0.35rem;
-  padding: 1.25rem 1.5rem 0;
-  font-size: 1.5rem;
-}
-[data-design="belag"] .mb-date {
-  grid-area: 1 / 1 / 3;
-  justify-content: center;
-  align-items: center;
-  width: 5.25rem;
-  height: 5.25rem;
-  border-radius: 50%;
-  font-size: 1.2rem;
-  color: #fff;
-  /* Pimples only along the edge, the date stays on plain rubber */
-  background:
-    radial-gradient(circle, var(--rubber) 58%, transparent 60%),
-    radial-gradient(circle, #ffffff52 0 1.5px, transparent 2.1px) center / 8px 8px,
-    var(--rubber);
-  --rubber: var(--forehand);
-}
-[data-design="belag"] .match-board[data-home="false"] .mb-date {
-  --rubber: var(--backhand);
-}
-[data-design="belag"].dark .match-board[data-home="false"] .mb-date {
-  box-shadow: 0 0 0 2px var(--border);
-}
-[data-design="belag"] .mb-weekday {
-  align-self: end;
-  color: var(--muted-foreground);
-  font-size: 1rem;
-  font-weight: 500;
-}
-[data-design="belag"] .mb-time {
-  margin-left: 0;
-  align-self: start;
-}
-
-/* ================= Zählgerät ================= */
-
-[data-design="zaehlgeraet"] :is(.title-board h1, .brand-name, [data-slot="card-title"]) {
-  font-size: 1.35rem;
-  line-height: 1.1;
-}
-[data-design="zaehlgeraet"] .title-board {
-  background: var(--frame);
-  border-radius: 6px;
-}
-[data-design="zaehlgeraet"] .title-board h1 {
-  padding: 1rem 1rem 1rem 1.25rem;
-  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
-  line-height: 1;
-}
-/* TT on two flip plates (no digits: they would read as data next to a team name) */
-[data-design="zaehlgeraet"] .title-art {
-  align-self: center;
-  display: flex;
-  gap: 4px;
-  width: auto;
-  margin-right: 1.25rem;
-}
-[data-design="zaehlgeraet"] .title-art::before,
-[data-design="zaehlgeraet"] .title-art::after {
-  content: "T";
-  width: 2.35rem;
-  padding: 0.45rem 0;
-  text-align: center;
-  font: 700 2.6rem/1 var(--font-display);
-}
-[data-design="zaehlgeraet"] .mb-digits,
-[data-design="zaehlgeraet"] .title-art::before,
-[data-design="zaehlgeraet"] .title-art::after {
-  color: #fff;
-  border-radius: 4px;
-  /* Lighter upper flap and the fold in the middle */
-  background: linear-gradient(
-    color-mix(in srgb, var(--plate), #fff 13%) calc(50% - 1px),
-    #000 calc(50% - 1px) calc(50% + 1px),
-    var(--plate) calc(50% + 1px)
-  );
-}
-[data-design="zaehlgeraet"] .match-board {
-  gap: 0.6rem;
-  padding: 1rem 1.5rem;
-  font-size: 1.9rem;
-  color: #fff;
-  background: var(--frame);
-}
-[data-design="zaehlgeraet"] .match-board[data-home="false"] {
-  color: var(--secondary-foreground);
-  background: var(--secondary);
-}
-[data-design="zaehlgeraet"] .mb-digits {
-  padding: 0.3rem 0.4rem;
-}
-[data-design="zaehlgeraet"] .mb-weekday {
-  font-size: 1.35rem;
-}
-[data-design="zaehlgeraet"] .mb-date {
-  gap: 3px;
-}
-[data-design="zaehlgeraet"] .mb-dot {
-  display: none;
-}
-[data-design="zaehlgeraet"] .mb-colon {
-  padding: 0 3px;
 }
