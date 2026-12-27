@@ -1,7 +1,7 @@
 /**
  * Draws the logo and renders the app icons.
  *   node scripts/logos.mjs
- * Everything important stays inside the maskable safe zone (circle, r = 40 %).
+ * Run it again after changing the motif or its size.
  */
 import { writeFileSync } from "node:fs";
 import sharp from "sharp";
@@ -34,26 +34,32 @@ const field = (color) =>
   );
 
 // Night blue and apricot, see styles/design.css
-const logo = svg(ground("#2b3a75") + field("#f6b48a"));
-writeFileSync("public/icons/logo.svg", logo);
+const icon = (scale) =>
+  svg(
+    `${ground("#2b3a75")}<g transform="translate(256 256) scale(${scale}) translate(-256 -256)">${field("#f6b48a")}</g>`,
+  );
+
+// Launchers only show the inner two thirds of a maskable icon (72 of 108 dp), so its
+// motif has to be clearly smaller than in the icons that are shown completely
+const logo = icon(0.95);
+const maskable = icon(0.68);
+const small = icon(1.1);
 
 const png = (source, size) =>
   sharp(Buffer.from(source), { density: 300 }).resize(size, size).png().toBuffer();
 
-// The margin of the safe zone makes the motif too small where nothing is masked,
-// so the plain icons are cropped a little tighter (web.dev/articles/maskable-icon)
-const tight = logo.replace("0 0 512 512", "36 36 440 440");
+writeFileSync("public/icons/logo.svg", logo);
 for (const size of [180, 192, 512])
-  writeFileSync(`public/icons/app-${size}.png`, await png(tight, size));
+  writeFileSync(`public/icons/app-${size}.png`, await png(logo, size));
 for (const size of [192, 512])
-  writeFileSync(`public/icons/maskable-${size}.png`, await png(logo, size));
+  writeFileSync(`public/icons/maskable-${size}.png`, await png(maskable, size));
 
 // Android only uses the alpha channel of the badge
 const badge = svg(field("#fff")).replace("0 0 512 512", "56 56 400 400");
 writeFileSync("public/icons/badge-96.png", await png(badge, 96));
 
 // ICO container with a single PNG image
-const favicon = await png(tight, 32);
+const favicon = await png(small, 32);
 const header = Buffer.alloc(22);
 header.writeUInt16LE(1, 2);
 header.writeUInt16LE(1, 4);
