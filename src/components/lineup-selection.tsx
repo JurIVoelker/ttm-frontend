@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
+import { sortByPosition } from "@/lib/lineup";
 import { OccupiedPlayerDTO, SingleMatchDTO } from "@/types/match";
 import { PlayerOfTeamDTO } from "@/types/player";
-import { Tick01Icon } from "hugeicons-react";
 import { PlusIcon, XIcon } from "lucide-react";
 import OccupiedHint from "./occupied-hint";
 import { Badge } from "./ui/badge";
@@ -10,12 +10,15 @@ import { Button } from "./ui/button";
 const LineupSelection = ({
   match,
   players,
+  reportedPlayers,
   occupiedPlayers,
   onSelectPlayer,
   onRemovePlayer,
 }: {
   match?: SingleMatchDTO | null;
   players?: PlayerOfTeamDTO[];
+  /** All reported players of the team type, for the order of the lineup */
+  reportedPlayers: PlayerOfTeamDTO[];
   /** Players in overlapping matches, limited to this match */
   occupiedPlayers: OccupiedPlayerDTO[];
   onSelectPlayer: (player: PlayerOfTeamDTO) => void;
@@ -25,10 +28,16 @@ const LineupSelection = ({
     players?.every((p) => p.id !== lp.id),
   );
 
+  const sortedPlayers = sortByPosition(players ?? [], reportedPlayers);
+  const ranking = sortByPosition(match?.lineup ?? [], reportedPlayers).map(
+    (p) => p.id,
+  );
+  const getRank = (id: string) => ranking.indexOf(id) + 1;
+
   return (
     <>
       <div className="text-sm space-y-1.5 mt-2">
-        {players?.map((p) => {
+        {sortedPlayers.map((p) => {
           const isSelected = match?.lineup?.some((lp) => lp.id === p.id);
           const availability =
             match?.matchAvailabilityVotes.find((vote) => vote.playerId === p.id)
@@ -37,6 +46,7 @@ const LineupSelection = ({
           return (
             <button
               key={p.id}
+              aria-pressed={isSelected}
               className={cn(
                 "rounded-md w-full py-1.5 px-1.5 bg-background text-left border flex gap-1.5 items-center",
                 isSelected &&
@@ -46,13 +56,7 @@ const LineupSelection = ({
                 onSelectPlayer(p);
               }}
             >
-              <Tick01Icon
-                className={cn(
-                  "shrink-0 size-5 animate-pop-in",
-                  !isSelected && "hidden",
-                )}
-                strokeWidth={2}
-              />
+              {isSelected && <Rank value={getRank(p.id)} />}
               <PlusIcon
                 className={cn(
                   "shrink-0 size-5 animate-fade-in-rotate",
@@ -106,10 +110,10 @@ const LineupSelection = ({
             </button>
           );
         })}
-        {replacementPlayers?.map((p) => (
+        {sortByPosition(replacementPlayers ?? [], reportedPlayers).map((p) => (
           <div key={p.id} className="flex gap-1.5">
             <div className="bg-primary text-primary-foreground grow rounded-md flex items-center px-1.5 py-1.5 gap-1">
-              <Tick01Icon className="size-5 shrink-0" strokeWidth={2} />
+              <Rank value={getRank(p.id)} />
               <span className="min-w-0 space-y-0.5">
                 <span className="block">{p.fullName} (Ersatz)</span>
                 <OccupiedHint
@@ -127,5 +131,14 @@ const LineupSelection = ({
     </>
   );
 };
+
+const Rank = ({ value }: { value: number }) => (
+  <span
+    key={value}
+    className="shrink-0 size-5 flex items-center justify-center rounded-(--chip-radius) bg-ball text-ball-foreground text-xs font-semibold tabular-nums animate-pop-in"
+  >
+    {value}
+  </span>
+);
 
 export default LineupSelection;

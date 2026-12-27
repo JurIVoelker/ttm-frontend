@@ -20,7 +20,7 @@ const OccupiedHint = ({
       className={cn(
         "flex w-fit items-center gap-1 text-[0.8125rem] leading-4.5 text-neutral-dark",
         highlighted &&
-          "rounded-sm bg-neutral-light dark:bg-background px-1.5 py-0.5",
+          "rounded-sm bg-neutral-light px-1.5 py-0.5",
       )}
     >
       <TriangleAlertIcon className="size-3.5 shrink-0" aria-hidden />

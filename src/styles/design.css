@@ -1,0 +1,236 @@
+/*
+ * Look of the app: night blue with one orange accent. Dark mode keeps the blue as
+ * surface color, less saturated, and tints every gray with it.
+ */
+
+:root {
+  /* "Du", places, cup matches, logo */
+  --ball: #f6b48a;
+  --ball-foreground: #3a1a05;
+
+  --background: #f4f5f8;
+  --foreground: #141a33;
+  --card: #ffffff;
+  --primary: #2b3a75;
+  --primary-foreground: #ffffff;
+  --primary-text: #2b3a75;
+  --secondary: #e3e5ee;
+  --secondary-foreground: #202743;
+  --muted: #ebedf3;
+  --muted-foreground: #404a6e;
+  --border: #cdd2e0;
+  --sidebar: #eceef3;
+  --away: #dce0f0;
+  --away-foreground: #212d5e;
+
+  --radius: 0.75rem;
+  --chip-radius: 999px;
+  --font-body: var(--font-rubik), system-ui, sans-serif;
+  --font-display: var(--font-body);
+
+  --positive-dark: #22601f;
+  --positive-light: #dcf3d8;
+  --positive-border: #94c78f;
+  --negative-dark: #ad1f2d;
+  --negative-light: #fde0e1;
+  --negative-border: #eb9da3;
+  --neutral-dark: #75500f;
+  --neutral-light: #fdf0cf;
+  --neutral-border: #dcbd7d;
+  --destructive: #bf2433;
+  --destructive-foreground: #ffffff;
+  --glassy-border: rgba(255, 255, 255, 0.84);
+  --apple-blue: #0071e3;
+
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --accent: var(--secondary);
+  --accent-foreground: var(--secondary-foreground);
+  --input: var(--border);
+  --ring: var(--primary-text);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--secondary-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  --background: #11141d;
+  --foreground: #eceef4;
+  --card: #1c202c;
+  --primary: #4b5784;
+  --primary-text: #b7c0de;
+  --secondary: #292f40;
+  --secondary-foreground: #dde1ed;
+  --muted: #252a39;
+  --muted-foreground: #a4abc0;
+  --border: #363d50;
+  --sidebar: #171b26;
+  --away: #2a3042;
+  --away-foreground: #dde1ed;
+
+  --positive-dark: #a5e09b;
+  --positive-light: #1d4424;
+  --positive-border: #3f7a43;
+  --negative-dark: #ffb0b3;
+  --negative-light: #54212a;
+  --negative-border: #914450;
+  --neutral-dark: #f2cf85;
+  --neutral-light: #493817;
+  --neutral-border: #83692f;
+  --destructive: #f0747c;
+  --destructive-foreground: #2b0508;
+  --glassy-border: rgba(255, 255, 255, 0.04);
+  --apple-blue: #0a84ff;
+}
+
+/* ================= Shared parts ================= */
+
+.brand-mark {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: center / cover url("/icons/logo.svg");
+}
+.brand-name,
+.title-board h1,
+.match-board,
+[data-slot="card-title"],
+[data-slot="dialog-title"],
+[data-slot="alert-dialog-title"] {
+  font-family: var(--font-display);
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+/* Page title: quiet tinted panel, a round pimpled
+   rubber on phones, long fading pimples on wider screens */
+.title-board {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: 5rem;
+  border-radius: 1.25rem;
+  color: var(--foreground);
+  background: var(--secondary);
+}
+.title-board h1 {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  padding: 1.25rem 0.5rem 1.25rem 1.5rem;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2rem);
+  line-height: 1.1;
+  font-weight: 700;
+}
+.title-art {
+  position: relative;
+  align-self: stretch;
+  flex: none;
+  width: 28%;
+}
+.title-art::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  width: max(11rem, 115%);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--primary), #fff 34%) 0 2.4px,
+        transparent 3px
+      )
+      center / 12px 12px,
+    var(--primary);
+}
+
+@media (min-width: 48rem) {
+  .title-art::before {
+    inset: 0 0 0 auto;
+    width: 230%;
+    aspect-ratio: auto;
+    transform: none;
+    border-radius: 0;
+    background: radial-gradient(circle, var(--primary-text) 0 2.4px, transparent 3px) right
+      center / 12px 12px;
+    opacity: 0.45;
+    mask-image: linear-gradient(90deg, transparent, #000);
+  }
+}
+
+/* Date bar: the same faint, fading pimples on every match. Home and away differ in color */
+.match-board {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+  position: relative;
+  isolation: isolate;
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+.match-board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, currentColor 0 2px, transparent 2.6px) right center / 12px
+    12px;
+  opacity: 0.11;
+  mask-image: linear-gradient(90deg, transparent 10%, #000);
+}
+.match-board[data-home="false"] {
+  color: var(--away-foreground);
+  background: var(--away);
+}
+.match-board[data-cup="true"] {
+  box-shadow: inset 0 -3px var(--ball);
+}
+.mb-date,
+.mb-time {
+  display: inline-flex;
+  align-items: baseline;
+}
+.mb-weekday {
+  font-weight: 500;
+}
+.mb-time {
+  margin-left: auto;
+}
+
+/* Faint net behind the top of the page and on the tile for new matches */
+[data-slot="sidebar-wrapper"] {
+  --line: color-mix(in srgb, var(--border) 45%, transparent);
+  background:
+    linear-gradient(transparent, var(--background) 18rem) no-repeat,
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+.net-tile {
+  --line: color-mix(in srgb, var(--border) 60%, transparent);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: center;
+}

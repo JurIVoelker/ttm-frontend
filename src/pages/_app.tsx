@@ -7,15 +7,11 @@ import "@/styles/globals.css";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { ThemeProvider } from "next-themes";
 import type { AppProps } from "next/app";
-import { Poppins } from "next/font/google";
+import Head from "next/head";
+import { Rubik } from "next/font/google";
 import { useEffect, useLayoutEffect } from "react";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
+const rubik = Rubik({ subsets: ["latin"], display: "swap" });
 
 export default function App({ Component, pageProps }: AppProps) {
   // Loads the persisted login from localStorage (synchronously) after hydration. Layout
@@ -43,9 +39,16 @@ export default function App({ Component, pageProps }: AppProps) {
       persistOptions={{ persister: asyncStoragePersister, maxAge: 1000 * 60 * 60 * 24 }}
     >
       <ThemeProvider attribute="class" enableSystem disableTransitionOnChange>
-        <div
-          className={`${poppins.className} min-h-screen w-full`}
-        >
+        {/* On :root so that dialogs and sheets (portals into <body>) get the fonts too */}
+        <Head>
+          <title>Tischtennis Manager</title>
+        </Head>
+        <style jsx global>{`
+          :root {
+            --font-rubik: ${rubik.style.fontFamily};
+          }
+        `}</style>
+        <div className="min-h-screen w-full">
           <Toaster />
           <Component {...pageProps} />
         </div>

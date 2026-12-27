@@ -89,7 +89,7 @@ const IosInstallationGuide = ({ ...props }) => {
         <Separator />
         <div className="p-2 flex items-center overflow-hidden">
           <Image
-            src={"/icons/ttm-lg.png"}
+            src={"/icons/app-512.png"}
             alt="Tischtennis-Manager Icon"
             width={100}
             height={100}

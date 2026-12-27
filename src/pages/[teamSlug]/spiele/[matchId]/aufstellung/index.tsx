@@ -91,6 +91,11 @@ const LineupPage = () => {
     teams: teams || [],
   });
 
+  const teamType = teams.find((t) => t.slug === teamSlug)?.type;
+  const reportedPlayers =
+    teamPositions.data?.teams.find((t) => t.teamType === teamType)?.players ||
+    [];
+
   const matchQueryKey = ["match-" + teamSlug + "-" + matchId];
 
   const onSelectPlayerReplacementPlayers = (
@@ -213,6 +218,7 @@ const LineupPage = () => {
       <LineupSelection
         match={match.data}
         players={players.data?.players}
+        reportedPlayers={reportedPlayers}
         occupiedPlayers={occupiedPlayers}
         onSelectPlayer={onSelectPlayer}
         onRemovePlayer={onRemovePlayer}

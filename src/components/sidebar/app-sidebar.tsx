@@ -6,7 +6,6 @@ import {
   SidebarMenuButton,
   useSidebar,
 } from "../ui/sidebar";
-import { cn } from "@/lib/utils";
 import { TeamDTO, TeamType } from "@/types/team";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useRouter } from "next/navigation";
@@ -21,6 +20,7 @@ import {
   UserCircleIcon,
 } from "hugeicons-react";
 import { isAdmin, isLeader, isPlayer } from "@/lib/permission";
+import Brand from "../brand";
 import ThemeToggle from "../theme-toggle";
 import useAuthStore from "@/hooks/use-auth-store";
 import { sendRequest } from "@/lib/fetch-utils";
@@ -90,7 +90,8 @@ const AppSidebar = () => {
 
   return (
     <Sidebar>
-      <SidebarContent className={cn("pt-20")}>
+      <Brand className="px-4 pt-6 pb-4" />
+      <SidebarContent>
         <SidebarOwnTeams onClickTeam={onClickTeam} />
         <SidebarAllTeams
           noPlayers={noPlayers}

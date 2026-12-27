@@ -1,4 +1,4 @@
-import { Separator } from "./ui/separator";
+import { cn } from "@/lib/utils";
 
 const Title = ({
   children,
@@ -9,13 +9,10 @@ const Title = ({
   className?: string;
 }) => {
   return (
-    <h1
-      className={`text-2xl font-semibold text-center md:text-left ${className}`}
-      {...props}
-    >
-      {children}
-      <Separator className="w-full mt-2" />
-    </h1>
+    <div data-slot="title" className={cn("title-board", className)}>
+      <h1 {...props}>{children}</h1>
+      <span className="title-art" aria-hidden="true" />
+    </div>
   );
 };
 

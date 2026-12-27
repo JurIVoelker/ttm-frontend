@@ -2,21 +2,16 @@
   "name": "Tischtennis Manager",
   "short_name": "TT-Manager",
   "description": "Eine App zum Verwalten der Mannschaften von Tischtennisvereinen",
+  "lang": "de",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#2b3a75",
+  "theme_color": "#2b3a75",
   "id": "",
   "icons": [
-    {
-      "src": "/icons/ttm-sm.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons/ttm-lg.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
