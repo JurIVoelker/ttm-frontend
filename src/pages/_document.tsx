@@ -1,3 +1,4 @@
+import { THEME_COLORS } from "@/lib/theme-color";
 import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
@@ -9,8 +10,8 @@ export default function Document() {
           name="description"
           content="Verwalte deine Tischtennis-Mannschaft und bleibe immer auf dem Laufenden."
         />
-        <meta name="theme-color" content="#eceef4" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#232839" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content={THEME_COLORS.light} media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content={THEME_COLORS.dark} media="(prefers-color-scheme: dark)" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />

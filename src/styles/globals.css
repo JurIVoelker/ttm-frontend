@@ -194,9 +194,9 @@
 .bg-glassy-b {
   background: linear-gradient(
     to top,
-    color-mix(in srgb, var(--secondary) 80%, transparent),
-    color-mix(in srgb, var(--secondary) 60%, transparent)
+    color-mix(in srgb, var(--background) 70%, transparent),
+    var(--background)
   );
   box-shadow: inset 0 -3px 6px var(--color-glassy-border);
-  border-bottom: 1px inset var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }

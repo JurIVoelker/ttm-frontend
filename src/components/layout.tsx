@@ -22,7 +22,7 @@ const Layout = ({
         }}
       >
         {!hideSidebar && <Navbar />}
-        <div className={cn("px-6 pb-6 md:pt-0 relative top-32 md:top-16")}>
+        <div className={cn("px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:pt-0 relative top-32 md:top-16")}>
           {children}
         </div>
       </div>
