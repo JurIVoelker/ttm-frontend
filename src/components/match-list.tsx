@@ -14,10 +14,8 @@ import {
 } from "./ui/card";
 import { Button, buttonVariants } from "./ui/button";
 import { MoreHorizontal, PlusIcon, XIcon } from "lucide-react";
-import { format } from "date-fns";
 import { Badge } from "./ui/badge";
 import {
-  Calendar02Icon,
   Copy01Icon,
   LeftToRightListNumberIcon,
   Location01Icon,
@@ -32,6 +30,7 @@ import {
 } from "@/lib/permission";
 import useAuthStore from "@/hooks/use-auth-store";
 import { useQueryClient } from "@tanstack/react-query";
+import MatchBoard from "./match-board";
 import OccupiedHint from "./occupied-hint";
 import useFetchOccupiedPlayers from "@/hooks/use-fetch/use-fetch-occupied-players";
 import GameAvailabilityDialog from "./game-availability-dialog";
@@ -126,8 +125,9 @@ const MatchListItem = ({
   return (
     <Card
       id={`match-card-${match.id}`}
-      className="rounded-2xl animate-pop-in-subtle"
+      className="rounded-2xl animate-pop-in-subtle pt-0 gap-4 overflow-hidden"
     >
+      <MatchBoard time={match.time} isHomeGame={match.isHomeGame} />
       <MatchCardHeader
         title={match.enemyName}
         match={match}
@@ -207,7 +207,7 @@ const MatchCardHeader = ({
           {isLeaderOfTeam() && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="icon-sm">
+                <Button size="icon-sm" variant="secondary" aria-label="Spieloptionen">
                   <MoreHorizontal />
                 </Button>
               </DropdownMenuTrigger>
@@ -263,13 +263,11 @@ const MatchCardHeader = ({
 const MatchInfo = ({ match }: { match: MatchDTO }) => (
   <div className="space-y-2">
     <div className=" mb-3 space-x-2">
-      <Badge>{match.isHomeGame ? "Heimspiel" : "Auswärtsspiel"}</Badge>
-      {match.type === "CUP" && <Badge>Pokalspiel</Badge>}
+      <Badge variant={match.isHomeGame ? "default" : "secondary"}>
+        {match.isHomeGame ? "Heimspiel" : "Auswärtsspiel"}
+      </Badge>
+      {match.type === "CUP" && <Badge variant="outline">Pokalspiel</Badge>}
     </div>
-    <MatchInfoItem
-      Icon={Calendar02Icon}
-      content={`${format(new Date(match.time), "dd.MM.yyyy")} um ${format(new Date(match.time), "HH:mm")} Uhr`}
-    />
     <MatchInfoItem
       Icon={Location01Icon}
       content={`${match.location?.hallName || "Unbekannt"}, ${match.location?.city || "Unbekannt"}, ${match.location?.streetAddress || "Unbekannt"}`}
@@ -281,7 +279,7 @@ const MatchInfoItem = ({
   Icon,
   content,
 }: {
-  Icon: React.ComponentType<React.ComponentProps<typeof Calendar02Icon>>;
+  Icon: React.ComponentType<React.ComponentProps<typeof Location01Icon>>;
   content: React.ReactNode;
 }) => {
   return (
@@ -338,9 +336,9 @@ const LineupInfo = ({
             <div className="flex items-start gap-1.5" key={p.id}>
               <div
                 className={cn(
-                  "size-5 shrink-0 flex items-center justify-center rounded-full text-sm font-medium",
+                  "size-5.5 shrink-0 flex items-center justify-center rounded-(--chip-radius) text-xs font-semibold tabular-nums",
                   p.id !== playerId && "bg-secondary text-secondary-foreground",
-                  p.id === playerId && "bg-primary text-primary-foreground",
+                  p.id === playerId && "bg-ball text-ball-foreground",
                 )}
               >
                 {i + 1}

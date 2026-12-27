@@ -1,24 +1,22 @@
-import { Metadata } from "next";
+import { DEFAULT_DESIGN, DESIGN_INIT_SCRIPT } from "@/lib/design";
 import { Html, Head, Main, NextScript } from "next/document";
-
-export const metadata: Metadata = {
-  title: "Tischtennis Manager",
-  description:
-    "Verwalte deine Tischtennis-Mannschaft und bleibe immer auf dem Laufenden.",
-  generator: "Next.js",
-  manifest: "/manifest.json",
-  icons: [
-    { rel: "apple-touch-icon", url: "/icons/ttm-sm.png" },
-    { rel: "icon", url: "/icons/ttm-sm.png" },
-  ],
-};
 
 export default function Document() {
   return (
-    // next-themes sets the theme class on <html> before hydration
-    <Html lang="de" suppressHydrationWarning>
+    // next-themes and the design script change <html> before hydration
+    <Html lang="de" data-design={DEFAULT_DESIGN} suppressHydrationWarning>
       <Head>
+        <script dangerouslySetInnerHTML={{ __html: DESIGN_INIT_SCRIPT }} />
+        <meta
+          name="description"
+          content="Verwalte deine Tischtennis-Mannschaft und bleibe immer auf dem Laufenden."
+        />
+        <meta name="theme-color" content="#d5e4e4" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#1a3a42" media="(prefers-color-scheme: dark)" />
         <link rel="manifest" href="/manifest.json" />
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" href="/icons/logo-tisch.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/icons/app-180.png" />
         {process.env.NEXT_PUBLIC_UMAMI_ENV !== "prod" ? (
           <script
             defer

@@ -43,7 +43,7 @@ export default function ThemeToggle() {
     <div>
       <SidebarMenuButton onClick={toggleTheme}>
         <span className="left-10 absolute">
-          Design: {theme && labels[theme]}
+          Modus: {theme && labels[theme]}
         </span>
         <MoonIcon
           size={16}

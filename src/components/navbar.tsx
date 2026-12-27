@@ -1,6 +1,7 @@
 import { Button } from "./ui/button";
 import { Menu01Icon } from "hugeicons-react";
 import { useSidebar } from "./ui/sidebar";
+import Brand from "./brand";
 import { ProgressiveBlur } from "./ui/progressive-blur";
 
 interface NavbarProps {
@@ -17,10 +18,18 @@ const Navbar: React.FC<NavbarProps> = ({ menuHidden = false }) => {
         blurLevels={[2, 4, 6, 8, 16, 20, 24, 64]}
       />
       <div className="relative z-20">
-        <Button onClick={toggleSidebar} variant="ghost" size="icon-lg">
-          {!menuHidden && <Menu01Icon size={24} />}
-        </Button>
+        {!menuHidden && (
+          <Button
+            onClick={toggleSidebar}
+            variant="ghost"
+            size="icon-lg"
+            aria-label="Menü öffnen"
+          >
+            <Menu01Icon size={24} />
+          </Button>
+        )}
       </div>
+      <Brand className="relative z-20 h-10" />
     </nav>
   );
 };

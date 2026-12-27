@@ -101,7 +101,7 @@ const AndroidInstallationGuide = ({ ...props }) => {
           <h3 className="text-lg">App installieren</h3>
           <div className="flex gap-3 mt-6">
             <Image
-              src={"/icons/ttm-lg.png"}
+              src={"/icons/app-512.png"}
               alt="Tischtennis-Manager Icon"
               width={100}
               height={100}

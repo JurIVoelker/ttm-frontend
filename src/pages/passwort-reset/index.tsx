@@ -147,7 +147,7 @@ export default function PasswordResetPage() {
 
             {success && (
               <>
-                <div className="rounded-md bg-green-50 p-3 text-sm text-green-800 dark:bg-green-900/50 dark:text-green-300">
+                <div className="rounded-md border border-positive-border bg-positive-light p-3 text-sm text-positive-dark">
                   {success}
                 </div>
                 <Link
@@ -163,7 +163,7 @@ export default function PasswordResetPage() {
             )}
 
             {error && (
-              <div className="rounded-md bg-red-50 p-3 text-sm text-red-800 dark:bg-red-900/50 dark:text-red-300">
+              <div className="rounded-md border border-negative-border bg-negative-light p-3 text-sm text-negative-dark">
                 {error}
               </div>
             )}

@@ -1,4 +1,4 @@
-const STATIC_CACHE = "static-v1";
+const STATIC_CACHE = "static-v2";
 const STATIC_EXTENSIONS = ["png", "jpg", "jpeg", "svg", "ico", "woff", "woff2", "ttf"];
 
 self.addEventListener("install", (event) => {
@@ -19,8 +19,8 @@ self.addEventListener("push", function (event) {
     const data = event.data.json();
     const options = {
       body: data.body,
-      icon: data.icon || "/icons/ttm-sm.png",
-      badge: "/icons/ttm-sm.png",
+      icon: data.icon || "/icons/app-192.png",
+      badge: "/icons/badge-96.png",
       vibrate: [100, 50, 100],
       data: {
         dateOfArrival: Date.now(),

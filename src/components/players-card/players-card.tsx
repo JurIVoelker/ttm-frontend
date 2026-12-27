@@ -71,7 +71,7 @@ const PlayersCard = ({ players }: { players: PlayerOfTeamDTO[] }) => {
         {players?.map((p) => (
           <Badge
             key={p.id}
-            variant={p.id === playerId ? "default" : "secondary"}
+            variant={p.id === playerId ? "ball" : "secondary"}
           >
             {p.id === playerId ? "Du" : p.fullName}
           </Badge>
