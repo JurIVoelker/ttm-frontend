@@ -1,5 +1,5 @@
 /**
- * Draws the logo and renders the app icons.
+ * Draws the logo, the app icons and the pimples of the match date bars.
  *   node scripts/logos.mjs
  * Run it again after changing the motif or its size.
  */
@@ -59,6 +59,17 @@ for (const size of [180, 192, 512])
   writeFileSync(`public/icons/app-${size}.png`, await png(logo, size));
 for (const size of [192, 512])
   writeFileSync(`public/icons/maskable-${size}.png`, await png(maskable, size));
+
+// Pimples of the match date bars: they shrink to the left until they are gone. Used as a
+// mask, so only the shape counts
+const row = Array.from(
+  { length: 26 },
+  (_, i) => `<circle cx="${i * 12 + 6}" cy="6" r="${((i / 25) * 3.2).toFixed(2)}"/>`,
+).join("");
+writeFileSync(
+  "public/icons/pimple-row.svg",
+  `<svg xmlns="http://www.w3.org/2000/svg" width="312" height="12" viewBox="0 0 312 12">${row}</svg>\n`,
+);
 
 // Android only uses the alpha channel of the badge
 const badge = svg(coarseField("#fff")).replace("0 0 512 512", "56 56 400 400");
