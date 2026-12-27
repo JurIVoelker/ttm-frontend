@@ -1,5 +1,5 @@
 /**
- * Draws the logo and renders the app icons.
+ * Draws the logo, the app icons and the pimple patterns.
  *   node scripts/logos.mjs
  * Run it again after changing the motif or its size.
  */
@@ -59,6 +59,21 @@ for (const size of [180, 192, 512])
   writeFileSync(`public/icons/app-${size}.png`, await png(logo, size));
 for (const size of [192, 512])
   writeFileSync(`public/icons/maskable-${size}.png`, await png(maskable, size));
+
+// Staggered pimples like on a real rubber, shrinking to the left until they are gone.
+// Used as a mask in styles/design.css and repeated downwards, so only the shape counts.
+// Every second column sits half a step lower; no pimple touches the edge of the tile
+const pimpleRow = (columns, step, max) => {
+  const dots = Array.from({ length: columns }, (_, i) => {
+    const x = (i + 0.5) * (step / 2);
+    const y = i % 2 ? step * 0.75 : step * 0.25;
+    return `<circle cx="${x}" cy="${y}" r="${((i / (columns - 1)) * max).toFixed(2)}"/>`;
+  }).join("");
+  const width = (columns * step) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${step}" viewBox="0 0 ${width} ${step}" preserveAspectRatio="none">${dots}</svg>\n`;
+};
+writeFileSync("public/icons/pimple-row-title.svg", pimpleRow(86, 14, 3.2));
+writeFileSync("public/icons/pimple-row-match.svg", pimpleRow(64, 10, 2.3));
 
 // Android only uses the alpha channel of the badge
 const badge = svg(coarseField("#fff")).replace("0 0 512 512", "56 56 400 400");
