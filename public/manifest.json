@@ -5,8 +5,8 @@
   "lang": "de",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1c5f6c",
-  "theme_color": "#1c5f6c",
+  "background_color": "#a92f2a",
+  "theme_color": "#a92f2a",
   "id": "",
   "icons": [
     { "src": "/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

@@ -1,0 +1,389 @@
+/*
+ * Look of the app. The palettes only set colors; the shapes and patterns below are
+ * shared. Dark mode keeps the brand color as surface color and tints every gray.
+ */
+
+:root {
+  --radius: 0.75rem;
+  --chip-radius: 999px;
+  --font-body: var(--font-rubik), system-ui, sans-serif;
+  --font-display: var(--font-body);
+
+  --positive-dark: #22601f;
+  --positive-light: #dcf3d8;
+  --positive-border: #94c78f;
+  --negative-dark: #ad1f2d;
+  --negative-light: #fde0e1;
+  --negative-border: #eb9da3;
+  --neutral-dark: #75500f;
+  --neutral-light: #fdf0cf;
+  --neutral-border: #dcbd7d;
+  /* Cup matches are gold in every palette */
+  --cup: #e2ac2e;
+  --cup-foreground: #2a1c00;
+  --destructive: #bf2433;
+  --destructive-foreground: #ffffff;
+  --glassy-border: rgba(255, 255, 255, 0.84);
+  --apple-blue: #0071e3;
+
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --accent: var(--secondary);
+  --accent-foreground: var(--secondary-foreground);
+  --input: var(--border);
+  --ring: var(--primary-text);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--secondary-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  --positive-dark: #a5e09b;
+  --positive-light: #1d4424;
+  --positive-border: #3f7a43;
+  --negative-dark: #ffb0b3;
+  --negative-light: #54212a;
+  --negative-border: #914450;
+  --neutral-dark: #f2cf85;
+  --neutral-light: #493817;
+  --neutral-border: #83692f;
+  --destructive: #f0747c;
+  --destructive-foreground: #2b0508;
+  --glassy-border: rgba(255, 255, 255, 0.04);
+  --apple-blue: #0a84ff;
+}
+
+/* ---------- Palettes ---------- */
+
+/* belag: red and black, the two sides of a racket */
+[data-palette="belag"] {
+  --background: #f7f5f4;
+  --foreground: #1f1a18;
+  --card: #ffffff;
+  --primary: #a92f2a;
+  --primary-foreground: #ffffff;
+  --primary-text: #9c2a25;
+  --secondary: #eae6e4;
+  --secondary-foreground: #2f2824;
+  --muted: #f0edeb;
+  --muted-foreground: #5a4c44;
+  --border: #dad3cf;
+  --sidebar: #f1eeed;
+  --ball: #1f1a18;
+  --ball-foreground: #ffffff;
+  --away: #38312e;
+  --away-foreground: #ffffff;
+}
+[data-palette="belag"].dark {
+  --background: #171312;
+  --foreground: #f4f1f0;
+  --card: #292220;
+  --primary: #b83a33;
+  --primary-text: #f4a097;
+  --secondary: #39312e;
+  --secondary-foreground: #ece8e6;
+  --muted: #322b28;
+  --muted-foreground: #c6b9b3;
+  --border: #443a36;
+  --sidebar: #221d1b;
+  --ball: #f3ece8;
+  --ball-foreground: #1f1a18;
+  --away: #453c38;
+  --away-foreground: #f3ece8;
+}
+
+/* ball: orange ball on graphite */
+[data-palette="ball"] {
+  --background: #f5f5f6;
+  --foreground: #1b1f24;
+  --card: #ffffff;
+  --primary: #f47a20;
+  --primary-foreground: #241000;
+  --primary-text: #9a4300;
+  --secondary: #e5e7e8;
+  --secondary-foreground: #282c32;
+  --muted: #ecedee;
+  --muted-foreground: #494f57;
+  --border: #d1d3d6;
+  --sidebar: #eeeff0;
+  --ball: #1b1f24;
+  --ball-foreground: #ffffff;
+  --away: #39414a;
+  --away-foreground: #ffffff;
+}
+[data-palette="ball"].dark {
+  --background: #14171b;
+  --foreground: #f1f3f4;
+  --card: #23282d;
+  --primary: #f58534;
+  --primary-text: #ffb27a;
+  --secondary: #32373e;
+  --secondary-foreground: #e8eaed;
+  --muted: #2c3137;
+  --muted-foreground: #b9c1ca;
+  --border: #3b4249;
+  --sidebar: #1e2126;
+  --ball: #eef1f4;
+  --ball-foreground: #1b1f24;
+  --away: #3b444e;
+  --away-foreground: #eef1f4;
+}
+
+/* pflaume: plum and apricot */
+[data-palette="pflaume"] {
+  --background: #f7f3f6;
+  --foreground: #28121f;
+  --card: #ffffff;
+  --primary: #6b2c5c;
+  --primary-foreground: #ffffff;
+  --primary-text: #6b2c5c;
+  --secondary: #eae1e8;
+  --secondary-foreground: #371d2e;
+  --muted: #f0eaee;
+  --muted-foreground: #603a54;
+  --border: #dbcad6;
+  --sidebar: #f1ebf0;
+  --ball: #ffb27d;
+  --ball-foreground: #3a1800;
+  --away: #ecd9e6;
+  --away-foreground: #4d1c41;
+}
+[data-palette="pflaume"].dark {
+  --background: #1a0f17;
+  --foreground: #f4edf2;
+  --card: #2c1b27;
+  --primary: #8a3f78;
+  --primary-text: #e9aad6;
+  --secondary: #3d2636;
+  --secondary-foreground: #ede1ea;
+  --muted: #362130;
+  --muted-foreground: #c9a6bf;
+  --border: #482d41;
+  --sidebar: #251621;
+  --ball: #ffb27d;
+  --ball-foreground: #3a1800;
+  --away: #46263c;
+  --away-foreground: #f5dcec;
+}
+
+/* nacht: night blue and coral */
+[data-palette="nacht"] {
+  --background: #f4f5f8;
+  --foreground: #141a33;
+  --card: #ffffff;
+  --primary: #2b3a75;
+  --primary-foreground: #ffffff;
+  --primary-text: #2b3a75;
+  --secondary: #e3e5ee;
+  --secondary-foreground: #202743;
+  --muted: #ebedf3;
+  --muted-foreground: #404a6e;
+  --border: #cdd2e0;
+  --sidebar: #eceef3;
+  --ball: #ff8166;
+  --ball-foreground: #330b00;
+  --away: #dce0f0;
+  --away-foreground: #212d5e;
+}
+[data-palette="nacht"].dark {
+  --background: #0f1222;
+  --foreground: #eef0f7;
+  --card: #1c2136;
+  --primary: #4659a8;
+  --primary-text: #adbaf5;
+  --secondary: #282e49;
+  --secondary-foreground: #e3e6f2;
+  --muted: #232841;
+  --muted-foreground: #acb4d7;
+  --border: #303755;
+  --sidebar: #171b2e;
+  --ball: #ff8166;
+  --ball-foreground: #330b00;
+  --away: #2a3258;
+  --away-foreground: #dfe4fb;
+}
+
+/* oliv: olive and cream */
+[data-palette="oliv"] {
+  --background: #f6f6f3;
+  --foreground: #1f2210;
+  --card: #ffffff;
+  --primary: #525c22;
+  --primary-foreground: #ffffff;
+  --primary-text: #4a531c;
+  --secondary: #e9e9e1;
+  --secondary-foreground: #2e311b;
+  --muted: #efefea;
+  --muted-foreground: #575839;
+  --border: #d8d8ca;
+  --sidebar: #f0f0eb;
+  --ball: #e9c46a;
+  --ball-foreground: #2c2000;
+  --away: #e6e7cf;
+  --away-foreground: #3a4215;
+}
+[data-palette="oliv"].dark {
+  --background: #14160c;
+  --foreground: #f2f2eb;
+  --card: #242716;
+  --primary: #6a762f;
+  --primary-text: #ccd88a;
+  --secondary: #333620;
+  --secondary-foreground: #e9eade;
+  --muted: #2d2f1c;
+  --muted-foreground: #bcbf9d;
+  --border: #3d4026;
+  --sidebar: #1e2012;
+  --ball: #e9c46a;
+  --ball-foreground: #2c2000;
+  --away: #363c1c;
+  --away-foreground: #eaeed0;
+}
+
+/* ================= Shared parts ================= */
+
+.brand-mark {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: center / cover;
+}
+[data-palette="belag"] .brand-mark {
+  background-image: url("/icons/logo-belag.svg");
+}
+[data-palette="ball"] .brand-mark {
+  background-image: url("/icons/logo-ball.svg");
+}
+[data-palette="pflaume"] .brand-mark {
+  background-image: url("/icons/logo-pflaume.svg");
+}
+[data-palette="nacht"] .brand-mark {
+  background-image: url("/icons/logo-nacht.svg");
+}
+[data-palette="oliv"] .brand-mark {
+  background-image: url("/icons/logo-oliv.svg");
+}
+.brand-name,
+.title-board h1,
+.match-board,
+[data-slot="card-title"],
+[data-slot="dialog-title"],
+[data-slot="alert-dialog-title"] {
+  font-family: var(--font-display);
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+/* Page title: quiet tinted panel, pimpled rubber reaching in from the right */
+.title-board {
+  --rubber: color-mix(in srgb, var(--primary) 16%, var(--secondary));
+  --pimple: color-mix(in srgb, var(--primary) 38%, var(--secondary));
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: 5rem;
+  border-radius: 1.25rem;
+  color: var(--foreground);
+  background: var(--secondary);
+}
+.dark .title-board {
+  --rubber: var(--primary);
+  --pimple: color-mix(in srgb, var(--primary), #000 32%);
+}
+.title-board h1 {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  padding: 1.25rem 1rem 1.25rem 1.5rem;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2rem);
+  line-height: 1.1;
+  font-weight: 700;
+}
+.title-art {
+  position: relative;
+  align-self: stretch;
+  flex: none;
+  width: 28%;
+}
+.title-art::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  width: max(11rem, 115%);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--pimple) 0 2.4px, transparent 3px) center / 12px 12px,
+    var(--rubber);
+}
+
+/* Date bar: the same faint pimples on every match, home and away differ in color */
+.match-board {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--primary-foreground);
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, currentColor 11%, transparent) 0 2px,
+        transparent 2.6px
+      )
+      center / 12px 12px,
+    var(--primary);
+}
+.match-board[data-home="false"] {
+  color: var(--away-foreground);
+  background-color: var(--away);
+}
+.match-board[data-cup="true"] {
+  box-shadow: inset 0 -4px var(--cup);
+}
+.mb-date,
+.mb-time {
+  display: inline-flex;
+  align-items: baseline;
+}
+.mb-weekday {
+  font-weight: 500;
+}
+.mb-time {
+  margin-left: auto;
+}
+
+/* Faint net behind the top of the page and on the tile for new matches */
+[data-slot="sidebar-wrapper"] {
+  --line: color-mix(in srgb, var(--border) 45%, transparent);
+  background:
+    linear-gradient(transparent, var(--background) 18rem) no-repeat,
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+.net-tile {
+  --line: color-mix(in srgb, var(--border) 60%, transparent);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: center;
+}

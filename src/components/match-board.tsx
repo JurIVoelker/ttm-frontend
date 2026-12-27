@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 import { de } from "date-fns/locale/de";
 
-/** Date and time of a match; the patterns behind it come from the design. */
+/** Date and time of a match; colors and pattern come from design.css. */
 const MatchBoard = ({
   time,
   isHomeGame,

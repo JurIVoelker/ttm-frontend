@@ -21,7 +21,7 @@ import {
 } from "hugeicons-react";
 import { isAdmin, isLeader, isPlayer } from "@/lib/permission";
 import Brand from "../brand";
-import DesignToggle from "../design-toggle";
+import PaletteToggle from "../palette-toggle";
 import ThemeToggle from "../theme-toggle";
 import useAuthStore from "@/hooks/use-auth-store";
 import { sendRequest } from "@/lib/fetch-utils";
@@ -102,7 +102,7 @@ const AppSidebar = () => {
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
-          <DesignToggle />
+          <PaletteToggle />
           <ThemeToggle />
           {previlegedRole && (
             <ConfirmDialog

@@ -1,4 +1,4 @@
-const STATIC_CACHE = "static-v3";
+const STATIC_CACHE = "static-v4";
 const STATIC_EXTENSIONS = ["png", "jpg", "jpeg", "svg", "ico", "woff", "woff2", "ttf"];
 
 self.addEventListener("install", (event) => {

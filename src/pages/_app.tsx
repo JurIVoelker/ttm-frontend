@@ -8,17 +8,10 @@ import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client
 import { ThemeProvider } from "next-themes";
 import type { AppProps } from "next/app";
 import Head from "next/head";
-import { Archivo, Rubik } from "next/font/google";
+import { Rubik } from "next/font/google";
 import { useEffect, useLayoutEffect } from "react";
 
 const rubik = Rubik({ subsets: ["latin"], display: "swap" });
-// Only loaded by the browser when the "Tisch" design is active
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  display: "swap",
-  preload: false,
-});
 
 export default function App({ Component, pageProps }: AppProps) {
   // Loads the persisted login from localStorage (synchronously) after hydration. Layout
@@ -52,7 +45,6 @@ export default function App({ Component, pageProps }: AppProps) {
         </Head>
         <style jsx global>{`
           :root {
-            --font-archivo: ${archivo.style.fontFamily};
             --font-rubik: ${rubik.style.fontFamily};
           }
         `}</style>
