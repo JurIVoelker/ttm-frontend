@@ -207,7 +207,7 @@ const MatchCardHeader = ({
 
   return (
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
-      <CardHeader>
+      <CardHeader className="pt-3">
         <CardTitle className="flex justify-between h-8 items-center">
           <span>{title}</span>
           {isLeaderOfTeam() && (
