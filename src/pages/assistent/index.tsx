@@ -96,7 +96,7 @@ const AssistantPage = () => {
 
   return (
     <Layout>
-      <div className="flex flex-col h-[calc(100dvh-9.5rem)] md:h-[calc(100dvh-5.5rem)]">
+      <div className="flex flex-col h-[calc(100dvh-9.5rem-env(safe-area-inset-bottom))] md:h-[calc(100dvh-5.5rem)]">
         <Title>KI Assistent</Title>
         <div className="flex justify-center md:justify-end gap-2 mt-3">
           <Button variant="outline" size="sm" onClick={() => setHistoryOpen(true)}>

@@ -1,3 +1,4 @@
+import ThemeColor from "@/components/theme-color";
 import { Toaster } from "@/components/ui/sonner";
 import { useHydrateTeams } from "@/hooks/use-hydrate-teams";
 import { registerServiceWorker } from "@/lib/push-notifications";
@@ -42,6 +43,11 @@ export default function App({ Component, pageProps }: AppProps) {
         {/* On :root so that dialogs and sheets (portals into <body>) get the fonts too */}
         <Head>
           <title>Tischtennis Manager</title>
+          {/* Lets the page draw behind the navigation bar of Android */}
+          <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+          />
         </Head>
         <style jsx global>{`
           :root {
@@ -49,6 +55,7 @@ export default function App({ Component, pageProps }: AppProps) {
           }
         `}</style>
         <div className="min-h-screen w-full">
+          <ThemeColor />
           <Toaster />
           <Component {...pageProps} />
         </div>

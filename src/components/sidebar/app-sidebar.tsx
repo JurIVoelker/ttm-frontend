@@ -99,7 +99,7 @@ const AppSidebar = () => {
           onClickTeam={onClickTeam}
         />
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
         <SidebarMenu>
           <ThemeToggle />
           {previlegedRole && (
