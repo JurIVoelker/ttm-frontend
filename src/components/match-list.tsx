@@ -272,7 +272,7 @@ const MatchInfo = ({ match }: { match: MatchDTO }) => (
       <Badge variant={match.isHomeGame ? "default" : "secondary"}>
         {match.isHomeGame ? "Heimspiel" : "Auswärtsspiel"}
       </Badge>
-      {match.type === "CUP" && <Badge variant="cup">Pokalspiel</Badge>}
+      {match.type === "CUP" && <Badge variant="ball">Pokalspiel</Badge>}
     </div>
     <MatchInfoItem
       Icon={Location01Icon}

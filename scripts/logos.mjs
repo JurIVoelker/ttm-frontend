@@ -1,6 +1,6 @@
 /**
- * Draws the logo in every palette and renders the app icons.
- *   node scripts/logos.mjs [palette]   (default: belag)
+ * Draws the logo in every accent and renders the app icons.
+ *   node scripts/logos.mjs [accent]   (default: apricot)
  * Everything important stays inside the maskable safe zone (circle, r = 40 %).
  */
 import { writeFileSync } from "node:fs";
@@ -33,19 +33,17 @@ const field = (color) =>
     Math.hypot(x - 256, y - 256) > 190 ? 0 : 30 - Math.hypot(x - 330, y - 182) / 36,
   );
 
-// Ground and pimples; keys and colors belong to the palettes in styles/design.css
+// Ground and pimples; keys and colors belong to the accents in styles/design.css
 const LOGOS = Object.fromEntries(
   Object.entries({
-    belag: ["#a92f2a", "#ffffff"],
-    ball: ["#1b1f24", "#f58534"],
-    pflaume: ["#6b2c5c", "#ffb27d"],
-    nacht: ["#2b3a75", "#ff8166"],
-    oliv: ["#525c22", "#f1e3b4"],
+    apricot: ["#2b3a75", "#f6b48a"],
+    kupfer: ["#2b3a75", "#e09a69"],
+    mandarine: ["#2b3a75", "#f79a3e"],
   }).map(([name, [back, dots]]) => [name, svg(ground(back) + field(dots))]),
 );
 
-const variant = process.argv[2] ?? "belag";
-if (!LOGOS[variant]) throw new Error(`Unknown palette: ${variant}`);
+const variant = process.argv[2] ?? "apricot";
+if (!LOGOS[variant]) throw new Error(`Unknown accent: ${variant}`);
 
 for (const [name, content] of Object.entries(LOGOS))
   writeFileSync(`public/icons/logo-${name}.svg`, content);

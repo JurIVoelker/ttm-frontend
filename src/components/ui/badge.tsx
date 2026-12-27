@@ -13,7 +13,6 @@ const badgeVariants = cva(
         default:
           "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
         ball: "border-transparent bg-ball text-ball-foreground",
-        cup: "border-transparent bg-cup text-cup-foreground",
         secondary:
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive:
