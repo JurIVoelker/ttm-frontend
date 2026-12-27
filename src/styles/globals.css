@@ -191,5 +191,13 @@
 }
 
 .bg-glassy-b {
-  background: linear-gradient(to top, transparent, var(--background) 65%);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--background) 70%, transparent),
+    var(--background)
+  );
+  border-bottom: 1px solid var(--border);
+}
+.dark .bg-glassy-b {
+  border-bottom-color: color-mix(in srgb, var(--border) 45%, var(--background));
 }
