@@ -24,26 +24,32 @@ const pips = (step, count, color, radius) => {
   return `<g fill="${color}">${out}</g>`;
 };
 
-/**
- * Round field of pimples, slightly bigger where the ball hits. Few and large, so
- * they stay separate dots in small sizes.
- */
-const field = (color) =>
+/** Round field of pimples, clearly bigger where the ball hits. */
+const field = pips(56, 7, "#f6b48a", (x, y) =>
+  Math.hypot(x - 256, y - 256) > 190
+    ? 0
+    : Math.max(8, 27 - Math.hypot(x - 312, y - 200) / 13),
+);
+
+/** Fewer and larger pimples, so they stay separate dots below 50 px. */
+const coarseField = (color) =>
   pips(74, 5, color, (x, y) =>
-    Math.hypot(x - 256, y - 256) > 190 ? 0 : 30 - Math.hypot(x - 330, y - 182) / 36,
+    Math.hypot(x - 256, y - 256) > 190
+      ? 0
+      : Math.max(16, 35 - Math.hypot(x - 330, y - 182) / 15),
   );
 
 // Night blue and apricot, see styles/design.css
-const icon = (scale) =>
+const icon = (pimples, scale) =>
   svg(
-    `${ground("#2b3a75")}<g transform="translate(256 256) scale(${scale}) translate(-256 -256)">${field("#f6b48a")}</g>`,
+    `${ground("#2b3a75")}<g transform="translate(256 256) scale(${scale}) translate(-256 -256)">${pimples}</g>`,
   );
 
-// Launchers only show the inner two thirds of a maskable icon (72 of 108 dp), so its
-// motif has to be clearly smaller than in the icons that are shown completely
-const logo = icon(0.95);
-const maskable = icon(0.68);
-const small = icon(1.1);
+// Launchers may only show the inner two thirds of a maskable icon (72 of 108 dp), so
+// its motif has to be smaller than in the icons that are shown completely
+const logo = icon(field, 1.05);
+const maskable = icon(field, 0.76);
+const small = icon(coarseField("#f6b48a"), 1.1);
 
 const png = (source, size) =>
   sharp(Buffer.from(source), { density: 300 }).resize(size, size).png().toBuffer();
@@ -55,7 +61,7 @@ for (const size of [192, 512])
   writeFileSync(`public/icons/maskable-${size}.png`, await png(maskable, size));
 
 // Android only uses the alpha channel of the badge
-const badge = svg(field("#fff")).replace("0 0 512 512", "56 56 400 400");
+const badge = svg(coarseField("#fff")).replace("0 0 512 512", "56 56 400 400");
 writeFileSync("public/icons/badge-96.png", await png(badge, 96));
 
 // ICO container with a single PNG image
