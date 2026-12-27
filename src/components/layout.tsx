@@ -21,7 +21,7 @@ const Layout = ({
           maxWidth: "min(100vw, 1200px)",
         }}
       >
-        <Navbar menuHidden={hideSidebar} />
+        {!hideSidebar && <Navbar />}
         <div className={cn("px-6 pb-6 md:pt-0 relative top-32 md:top-16")}>
           {children}
         </div>
