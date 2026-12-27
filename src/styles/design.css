@@ -148,26 +148,23 @@
   aspect-ratio: 1;
   transform: translateY(-50%);
   border-radius: 50%;
+  --pimple: color-mix(in srgb, var(--primary), #fff 13%);
   background:
-    radial-gradient(
-        circle,
-        color-mix(in srgb, var(--primary), #fff 20%) 0 2.4px,
-        transparent 3px
-      )
-      center / 12px 12px,
+    radial-gradient(circle, var(--pimple) 0 2.2px, transparent 2.8px) 0 0 / 14px 14px,
+    radial-gradient(circle, var(--pimple) 0 2.2px, transparent 2.8px) 7px 7px / 14px 14px,
     var(--primary);
 }
 
 @media (min-width: 48rem) {
   .title-art::before {
     inset: 0 0 0 auto;
-    width: 600px;
+    width: 602px;
     aspect-ratio: auto;
     transform: none;
     border-radius: 0;
     background: var(--primary-text);
-    opacity: 0.3;
-    mask: url("/icons/pimple-row-title.svg") right / 600px 12px no-repeat round;
+    opacity: 0.18;
+    mask: url("/icons/pimple-row-title.svg") right / 602px 14px no-repeat round;
   }
 }
 
@@ -186,15 +183,15 @@
   color: var(--primary-foreground);
   background: var(--primary);
 }
-/* One row of shrinking pimples (scripts/logos.mjs), repeated downwards */
+/* Staggered, shrinking pimples (scripts/logos.mjs), repeated downwards */
 .match-board::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: currentColor;
-  opacity: 0.16;
-  mask: url("/icons/pimple-row-match.svg") right / 320px 8px no-repeat round;
+  opacity: 0.1;
+  mask: url("/icons/pimple-row-match.svg") right / 320px 10px no-repeat round;
 }
 .match-board[data-home="false"] {
   color: var(--away-foreground);
@@ -202,6 +199,10 @@
 }
 .match-board[data-cup="true"] {
   box-shadow: inset 0 -3px var(--ball);
+}
+/* Keep the pimples off the line */
+.match-board[data-cup="true"]::before {
+  bottom: 3px;
 }
 .mb-date,
 .mb-time {
