@@ -208,9 +208,16 @@ const MatchCardHeader = ({
   return (
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
       <CardHeader className="pt-3">
-        <CardTitle className="flex justify-between h-8 items-center">
-          <span>{title}</span>
-          {isLeaderOfTeam() && (
+        {!isLeaderOfTeam() && (
+          // The badges sit right of the title and wrap below it if they don't fit
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-4 -mb-1">
+            <CardTitle className="flex min-h-8 items-center">{title}</CardTitle>
+            <MatchBadges match={match} />
+          </div>
+        )}
+        {isLeaderOfTeam() && (
+          <CardTitle className="flex justify-between h-8 items-center">
+            <span>{title}</span>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button size="icon-sm" variant="secondary" aria-label="Spieloptionen">
@@ -243,8 +250,8 @@ const MatchCardHeader = ({
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-          )}
-        </CardTitle>
+          </CardTitle>
+        )}
       </CardHeader>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -266,14 +273,23 @@ const MatchCardHeader = ({
   );
 };
 
+const MatchBadges = ({ match }: { match: MatchDTO }) => (
+  <div className="flex gap-2">
+    <Badge variant={match.isHomeGame ? "default" : "secondary"}>
+      {match.isHomeGame ? "Heimspiel" : "Auswärtsspiel"}
+    </Badge>
+    {match.type === "CUP" && <Badge variant="ball">Pokalspiel</Badge>}
+  </div>
+);
+
 const MatchInfo = ({ match }: { match: MatchDTO }) => (
   <div className="space-y-2">
-    <div className=" mb-3 space-x-2">
-      <Badge variant={match.isHomeGame ? "default" : "secondary"}>
-        {match.isHomeGame ? "Heimspiel" : "Auswärtsspiel"}
-      </Badge>
-      {match.type === "CUP" && <Badge variant="ball">Pokalspiel</Badge>}
-    </div>
+    {/* Without the context menu, the badges are part of the card header */}
+    {isLeaderOfTeam() && (
+      <div className="mb-3">
+        <MatchBadges match={match} />
+      </div>
+    )}
     <MatchInfoItem
       Icon={Location01Icon}
       content={`${match.location?.hallName || "Unbekannt"}, ${match.location?.city || "Unbekannt"}, ${match.location?.streetAddress || "Unbekannt"}`}
