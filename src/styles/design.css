@@ -148,10 +148,10 @@
   aspect-ratio: 1;
   transform: translateY(-50%);
   border-radius: 50%;
-  --pimple: color-mix(in srgb, var(--primary), #fff 13%);
+  --pimple: color-mix(in srgb, var(--primary), #fff 20%);
   background:
-    radial-gradient(circle, var(--pimple) 0 2.2px, transparent 2.8px) 0 0 / 14px 14px,
-    radial-gradient(circle, var(--pimple) 0 2.2px, transparent 2.8px) 7px 7px / 14px 14px,
+    radial-gradient(circle, var(--pimple) 0 2.8px, transparent 3.4px) 0 0 / 18px 18px,
+    radial-gradient(circle, var(--pimple) 0 2.8px, transparent 3.4px) 9px 9px / 18px 18px,
     var(--primary);
 }
 
